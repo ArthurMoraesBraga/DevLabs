@@ -37,7 +37,12 @@ public class DataSeeder {
     /** Semestre corrente (deve bater com SEMESTRE_ATUAL do front-end). */
     private static final String SEMESTRE_ATUAL = "2026/2";
 
-    @Value("${seed.force:${SEED_FORCE:false}}")
+    // Só força o re-seed quando passado explicitamente como argumento:
+    //   ./mvnw spring-boot:run -Dspring-boot.run.arguments=--app.reseed=true
+    // O nome "app.reseed" foi escolhido para NÃO casar (via relaxed binding do
+    // Spring) com nenhuma variável de ambiente antiga como SEED_FORCE, evitando
+    // que uma variável "presa" no terminal apague os dados a cada execução.
+    @Value("${app.reseed:false}")
     private boolean forcarSeed;
 
     @Bean
@@ -56,12 +61,12 @@ public class DataSeeder {
 
             if (!vazio && !forcarSeed) {
                 log.info("Seed ignorado: o banco já contém dados. "
-                        + "Defina SEED_FORCE=true para recriar os dados iniciais.");
+                        + "Para recriar do zero, rode com --app.reseed=true.");
                 return;
             }
 
             if (!vazio) {
-                log.warn("SEED_FORCE ativo: apagando dados existentes e recriando o seed...");
+                log.warn("app.reseed ativo: apagando dados existentes e recriando o seed...");
                 matriculaRepository.deleteAll();
                 cobrancaRepository.deleteAll();
                 curriculoRepository.deleteAll();
@@ -147,6 +152,46 @@ public class DataSeeder {
                     TipoMatricula.OPTATIVA, professor1, curso));
             disciplinas.add(nova("ESW405", "Introdução à Inteligência Artificial", 2, 600.0, "2027/2",
                     TipoMatricula.OPTATIVA, professor2, curso));
+
+            // ===== 5º período — complementares (inventadas) =====
+            disciplinas.add(nova("ESW501", "Sistemas Distribuídos", 4, 940.0, "2028/1",
+                    TipoMatricula.OBRIGATORIA, professor1, curso));
+            disciplinas.add(nova("ESW502", "Redes de Computadores", 4, 900.0, "2028/1",
+                    TipoMatricula.OBRIGATORIA, professor2, curso));
+            disciplinas.add(nova("ESW503", "Projeto de Software", 4, 920.0, "2028/1",
+                    TipoMatricula.OBRIGATORIA, professor1, curso));
+            disciplinas.add(nova("ESW504", "Programação para Dispositivos Móveis", 2, 640.0, "2028/1",
+                    TipoMatricula.OPTATIVA, professor2, curso));
+
+            // ===== 6º período — complementares (inventadas) =====
+            disciplinas.add(nova("ESW601", "Segurança da Informação", 4, 940.0, "2028/2",
+                    TipoMatricula.OBRIGATORIA, professor2, curso));
+            disciplinas.add(nova("ESW602", "DevOps e Integração Contínua", 4, 900.0, "2028/2",
+                    TipoMatricula.OBRIGATORIA, professor1, curso));
+            disciplinas.add(nova("ESW603", "Qualidade de Software", 2, 660.0, "2028/2",
+                    TipoMatricula.OBRIGATORIA, professor2, curso));
+            disciplinas.add(nova("ESW604", "Ciência de Dados", 2, 640.0, "2028/2",
+                    TipoMatricula.OPTATIVA, professor1, curso));
+
+            // ===== 7º período — complementares (inventadas) =====
+            disciplinas.add(nova("ESW701", "Trabalho de Conclusão de Curso I", 4, 980.0, "2029/1",
+                    TipoMatricula.OBRIGATORIA, professor1, curso));
+            disciplinas.add(nova("ESW702", "Empreendedorismo em Software", 2, 680.0, "2029/1",
+                    TipoMatricula.OBRIGATORIA, professor2, curso));
+            disciplinas.add(nova("ESW703", "Computação em Nuvem Avançada", 4, 920.0, "2029/1",
+                    TipoMatricula.OBRIGATORIA, professor1, curso));
+            disciplinas.add(nova("ESW704", "Aprendizado de Máquina", 2, 700.0, "2029/1",
+                    TipoMatricula.OPTATIVA, professor2, curso));
+
+            // ===== 8º período — complementares (inventadas) =====
+            disciplinas.add(nova("ESW801", "Trabalho de Conclusão de Curso II", 4, 980.0, "2029/2",
+                    TipoMatricula.OBRIGATORIA, professor2, curso));
+            disciplinas.add(nova("ESW802", "Estágio Supervisionado", 4, 900.0, "2029/2",
+                    TipoMatricula.OBRIGATORIA, professor1, curso));
+            disciplinas.add(nova("ESW803", "Tópicos Especiais em Engenharia de Software", 2, 700.0, "2029/2",
+                    TipoMatricula.OBRIGATORIA, professor2, curso));
+            disciplinas.add(nova("ESW804", "Gestão de Produtos Digitais", 2, 680.0, "2029/2",
+                    TipoMatricula.OPTATIVA, professor1, curso));
 
             disciplinas = disciplinaRepository.saveAll(disciplinas);
 

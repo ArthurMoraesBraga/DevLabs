@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import api, { extrairMensagemErro } from '../../services/api.js'
-import { SEMESTRE_ATUAL } from '../../config.js'
+import { SEMESTRE_ATUAL, PERIODOS } from '../../config.js'
 import { formatarMoeda } from '../../utils/formatar.js'
 import Loading from '../../components/Loading.jsx'
 import Alerta from '../../components/Alerta.jsx'
 import Badge from '../../components/Badge.jsx'
 import Modal from '../../components/Modal.jsx'
+import EstadoVazio from '../../components/EstadoVazio.jsx'
 
 const MAX_OBRIGATORIAS = 4
 const MAX_OPTATIVAS = 2
@@ -30,12 +31,13 @@ function BarraVagas({ ocupadas, total }) {
 }
 
 export default function Matricula() {
+  const [semestre, setSemestre] = useState(SEMESTRE_ATUAL)
+  const [busca, setBusca] = useState('')
   const [disciplinas, setDisciplinas] = useState([])
   const [matriculas, setMatriculas] = useState([])
   const [carregando, setCarregando] = useState(true)
   const [erro, setErro] = useState('')
   const [sucesso, setSucesso] = useState('')
-  const [periodoFechado, setPeriodoFechado] = useState(false)
   const [confirmarCancelar, setConfirmarCancelar] = useState(null)
   const [confirmando, setConfirmando] = useState(false)
 
@@ -44,8 +46,8 @@ export default function Matricula() {
     setErro('')
     try {
       const [d, m] = await Promise.all([
-        api.get('/aluno/disciplinas', { params: { semestre: SEMESTRE_ATUAL } }),
-        api.get('/aluno/matriculas', { params: { semestre: SEMESTRE_ATUAL } }),
+        api.get('/aluno/disciplinas', { params: { semestre } }),
+        api.get('/aluno/matriculas', { params: { semestre } }),
       ])
       setDisciplinas(d.data)
       setMatriculas(m.data)
@@ -54,16 +56,28 @@ export default function Matricula() {
     } finally {
       setCarregando(false)
     }
-  }, [])
+  }, [semestre])
 
   useEffect(() => {
     carregar()
   }, [carregar])
 
+  const periodoAtual = PERIODOS.find((p) => p.semestre === semestre)
+
   const ativas = useMemo(() => matriculas.filter((m) => m.status === 'ATIVA'), [matriculas])
   const obrigatorias = ativas.filter((m) => m.tipo === 'OBRIGATORIA')
   const optativas = ativas.filter((m) => m.tipo === 'OPTATIVA')
   const idsMatriculados = new Set(ativas.map((m) => m.disciplinaId))
+
+  const disciplinasFiltradas = useMemo(() => {
+    const termo = busca.trim().toLowerCase()
+    if (!termo) return disciplinas
+    return disciplinas.filter(
+      (d) =>
+        d.nome.toLowerCase().includes(termo) ||
+        (d.codigo || '').toLowerCase().includes(termo),
+    )
+  }, [disciplinas, busca])
 
   async function matricular(disciplina) {
     setErro('')
@@ -97,7 +111,7 @@ export default function Matricula() {
     setSucesso('')
     try {
       const { data } = await api.post('/aluno/matriculas/confirmar', null, {
-        params: { semestre: SEMESTRE_ATUAL },
+        params: { semestre },
       })
       setSucesso(
         `Matrícula confirmada! Cobrança de ${formatarMoeda(data.valor)} gerada (${data.disciplinas.length} disciplina(s)).`,
@@ -114,11 +128,40 @@ export default function Matricula() {
     <>
       <div className="pagina-cabecalho">
         <div className="pagina-titulo">
-          <h1>Matrícula — {SEMESTRE_ATUAL}</h1>
+          <h1>Matrícula — {periodoAtual ? periodoAtual.rotulo : semestre}</h1>
           <p className="pagina-descricao">
-            Escolha até {MAX_OBRIGATORIAS} disciplinas obrigatórias e {MAX_OPTATIVAS} optativas.
-            Ao finalizar, confirme para gerar a cobrança.
+            Escolha o período, pesquise as disciplinas e matricule-se em até{' '}
+            {MAX_OBRIGATORIAS} obrigatórias e {MAX_OPTATIVAS} optativas. Ao finalizar,
+            confirme para gerar a cobrança.
           </p>
+        </div>
+      </div>
+
+      <div className="filtros">
+        <div className="filtro">
+          <label className="campo-label" htmlFor="periodo">Período</label>
+          <select
+            id="periodo"
+            className="select"
+            value={semestre}
+            onChange={(e) => setSemestre(e.target.value)}
+          >
+            {PERIODOS.map((p) => (
+              <option key={p.semestre} value={p.semestre}>
+                {p.rotulo}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="busca">
+          <label className="campo-label" htmlFor="busca">Pesquisar disciplina</label>
+          <input
+            id="busca"
+            className="input"
+            placeholder="Digite o nome ou o código da disciplina..."
+            value={busca}
+            onChange={(e) => setBusca(e.target.value)}
+          />
         </div>
       </div>
 
@@ -177,9 +220,25 @@ export default function Matricula() {
             </div>
           )}
 
-          <h2 className="mb-4">Disciplinas disponíveis</h2>
+          <h2 className="mb-4">
+            Disciplinas disponíveis{' '}
+            <span className="texto-secundario" style={{ fontSize: '0.875rem', fontWeight: 400 }}>
+              ({disciplinasFiltradas.length})
+            </span>
+          </h2>
+
+          {disciplinasFiltradas.length === 0 ? (
+            <EstadoVazio
+              titulo="Nenhuma disciplina encontrada"
+              descricao={
+                busca
+                  ? 'Nenhuma disciplina corresponde à sua busca neste período.'
+                  : 'Não há disciplinas ofertadas neste período.'
+              }
+            />
+          ) : (
           <div className="disciplinas-grid">
-            {disciplinas.map((d) => {
+            {disciplinasFiltradas.map((d) => {
               const jaMatriculado = idsMatriculados.has(d.id)
               const lotada = d.status === 'LOTADA' || d.totalMatriculados >= d.capacidadeMaxima
               const cancelada = d.status === 'CANCELADA'
@@ -228,6 +287,7 @@ export default function Matricula() {
               )
             })}
           </div>
+          )}
         </>
       )}
 

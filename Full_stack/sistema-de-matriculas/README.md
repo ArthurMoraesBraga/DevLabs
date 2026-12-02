@@ -252,6 +252,7 @@ As ferramentas, frameworks e bibliotecas abaixo foram utilizados na construção
 * **Banco de Dados:** MongoDB Atlas (nuvem)
 * **Acesso a dados:** Spring Data MongoDB (`MongoRepository`)
 * **Autenticação:** Spring Security + JWT (stateless, com `jjwt`) + BCrypt
+* **Integração externa:** API REST do Canvas (importa apenas os nomes das disciplinas no seed; ver [Integração com a API do Canvas](#-integração-com-a-api-do-canvas-opcional))
 
 ### 🧪 Testes
 
@@ -373,6 +374,10 @@ As credenciais **não ficam** em `application.properties` (versionado). Ele lê 
 | :--- | :--- | :--- |
 | `MONGODB_URI` | String de conexão do MongoDB Atlas | `mongodb+srv://arthurmbaam_db_user:<db_password>@arthurmoraes.txvukfs.mongodb.net/` |
 | `JWT_SECRET` | Chave secreta para assinar os tokens JWT (longa e aleatória) | `troque_por_uma_chave_longa_e_segura` |
+| `CANVAS_URL` | URL base do Canvas da instituição (opcional) | `https://pucminas.instructure.com` |
+| `CANVAS_TOKEN` | Token de acesso pessoal do Canvas, usado só para importar os **nomes** das disciplinas (opcional) | `seu_token_do_canvas` |
+| `CANVAS_TURMAS` | Filtro opcional de turmas a importar (vazio = todas) | *(vazio)* |
+| `CANVAS_INCLUIR_CONCLUIDAS` | Se `true`, inclui também as disciplinas já concluídas na importação | `true` |
 
 String de conexão a usar no back-end:
 
@@ -413,6 +418,18 @@ export JWT_SECRET="sua_chave_gerada"
 
 > [!NOTE]
 > No CMD e no PowerShell, as variáveis valem só para a janela em que foram definidas. Defina-as na mesma janela em que vai rodar o back-end.
+
+##### 🎓 Integração com a API do Canvas (opcional)
+
+O projeto usa a **API REST do Canvas** (LMS da PUC Minas) como fonte dos **nomes das disciplinas** do curso. A ideia é popular o sistema com matérias reais em vez de dados totalmente fictícios.
+
+- **Como funciona:** com `CANVAS_URL` e `CANVAS_TOKEN` definidos, as disciplinas dos cursos do aluno no Canvas são consultadas (endpoint `GET /api/v1/courses`) e os **nomes** são usados para montar as disciplinas do 1º e 2º períodos no seed (`DataSeeder`). Os períodos seguintes (3º ao 8º) são complementados com disciplinas típicas do curso.
+- **O que é importado:** apenas o **nome** e o período de cada disciplina. **Nenhuma nota, avaliação ou dado pessoal é importado** — o sistema só precisa das disciplinas para permitir a matrícula.
+- **Como obter o token:** no Canvas, acesse *Conta → Configurações → Tokens de Acesso Aprovados → + Novo Token*, e copie o valor para `CANVAS_TOKEN`.
+- **É opcional:** se as variáveis do Canvas não forem definidas, o seed usa a lista de disciplinas padrão embutida no projeto, e tudo continua funcionando.
+
+> [!WARNING]
+> O `CANVAS_TOKEN` é um segredo pessoal (dá acesso à sua conta no Canvas). Mantenha-o **apenas** no arquivo `backend/.env` (que está no `.gitignore`) e **nunca** faça commit dele. Se expor o token, revogue-o no Canvas e gere outro.
 
 #### 2 Front-end (React, Vite)
 
@@ -471,6 +488,12 @@ A persistência usa **MongoDB Atlas** com **Spring Data MongoDB**. Não há sche
 
 > [!IMPORTANT]
 > Se aparecer **timeout** ao conectar, o seu IP não está liberado em *Network Access*. Se aparecer **authentication failed**, confira o usuário e a senha do banco (não é o login do site do Atlas).
+
+> [!NOTE]
+> O seed **preserva** os dados existentes: ele só cria os dados de demonstração se o banco estiver vazio. Os cadastros feitos na tela não são apagados ao reiniciar. Para **recriar tudo do zero** (apagando o banco e recriando o seed), rode uma única vez com a flag explícita:
+> ```
+> cd backend && mvnw.cmd spring-boot:run "-Dspring-boot.run.arguments=--app.reseed=true"
+> ```
 
 ---
 
