@@ -108,11 +108,11 @@
 
 ## 📝 Sobre o Projeto
 
-**Por que existe:** a cada semestre a universidade precisa organizar a oferta de disciplinas e processar as matrículas dos alunos, respeitando limites, prazos e a cobrança das disciplinas cursadas.
+**Objetivo:** organizar a oferta de disciplinas e as matrículas de cada semestre, respeitando limites, prazos e cobranças.
 
-**Problema que resolve:** feito à mão, esse processo é trabalhoso e sujeito a erros (turmas acima da capacidade, alunos com disciplinas demais, matrículas fora do prazo, cobranças esquecidas). O sistema centraliza tudo e aplica as regras automaticamente.
+**Problema:** o controle manual pode gerar turmas acima da capacidade, matrículas fora do prazo e cobranças esquecidas. O sistema centraliza esse processo e aplica as regras de matrícula.
 
-**Contexto:** projeto acadêmico do LAB03 (DIAW – PUC Minas), seguindo a especificação do professor. O sistema é dividido em dois subsistemas:
+**Contexto:** projeto acadêmico do LAB03 (DIAW – PUC Minas), desenvolvido conforme a especificação da disciplina. O sistema possui dois subsistemas:
 1. **Gestão de matrículas, períodos e cobranças** → back-end Spring Boot.
 2. **Construção dinâmica das páginas web** → front-end React + Vite.
 
@@ -232,7 +232,7 @@ Ciclo de vida da matrícula:
 
 ## 🛠 Tecnologias Utilizadas
 
-As ferramentas, frameworks e bibliotecas abaixo foram utilizados na construção do projeto. Recomenda-se o uso das versões listadas (ou superiores) para garantir a compatibilidade.
+Principais ferramentas, frameworks e bibliotecas utilizados no projeto:
 
 ### 💻 Front-end
 
@@ -269,7 +269,7 @@ As ferramentas, frameworks e bibliotecas abaixo foram utilizados na construção
 
 ## 🏗 Arquitetura
 
-O Sistema de Matrículas é um **monólito em duas aplicações** (back-end e front-end) que se comunicam por **HTTP/JSON (REST)**.
+O sistema é dividido em duas aplicações, back-end e front-end, que se comunicam por HTTP/JSON (REST).
 
 **Back-end — arquitetura em camadas**
 
@@ -640,8 +640,6 @@ sistema-de-matriculas/
 
 ### 🌐 Aplicação Web
 
-> [!TIP]
-> 💡 Salve os prints em `docs/screenshots/` com os nomes abaixo e eles aparecem automaticamente.
 
 #### 🔐 Login
 
@@ -832,7 +830,7 @@ Para gerar o pacote (compila e roda os testes):
 
 ---
 
-## 🔗 Documentações utilizadas
+## Documentação
 
 * 📖 **Front-end:** [Documentação oficial do **React**](https://react.dev/learn)
 * 📖 **Build Tool:** [Guia do **Vite**](https://vite.dev/guide/)
@@ -847,16 +845,6 @@ Para gerar o pacote (compila e roda os testes):
 
 ---
 
-## 👥 Autores
-
-| 👤 Nome | :octocat: GitHub |
-| :--- | :---: |
-| **Arthur Moraes** | <a href="https://github.com/ArthurMoraesBraga"><img src="https://img.shields.io/badge/GitHub-ArthurMoraesBraga-181717?style=for-the-badge&logo=github" alt="GitHub de Arthur Moraes"/></a> |
-
-> [!TIP]
-> 💡 Adicione aqui os demais integrantes do grupo, se houver.
-
----
 
 ## 🤝 Contribuição
 
@@ -868,21 +856,9 @@ Para gerar o pacote (compila e roda os testes):
 
 ---
 
-## 📄 Licença
+## Licença
 
 Este projeto é distribuído sob a **[Licença MIT](./LICENSE)**.
-
----
-
-## Identidade visual (front-end)
-
-O front-end usa um CSS global em `frontend/src/styles/global.css` com variáveis em `:root` para cores (azul `#183b56` como cor primária e verde `#21856b` como destaque), cores de status (sucesso, aviso, erro, info), tipografia, espaçamentos, raios, sombras e transições. As classes seguem nomes em português (`.card`, `.botao-primario`, `.tabela`, `.badge`, `.modal`, `.sidebar`, `.login-card`), e há componentes específicos do domínio, como `.disciplina-card` e a **barra de vagas** (`.vagas-barra`), que muda de cor quando a disciplina está perto de lotar ou lotada.
-
-O layout é responsivo (pontos de quebra em 1100px, 768px e 480px) e respeita `prefers-reduced-motion` para quem prefere menos animações.
-
----
-
-<div align="center">
 
 <h3>👨‍💻 Desenvolvedor</h3>
 
