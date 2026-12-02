@@ -1,0 +1,20 @@
+{
+  "name": "sistema-de-matriculas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Monorepo do Sistema de Matrículas (LAB03 - DIAW / PUC Minas). Scripts para rodar backend (Spring Boot) e frontend (React + Vite) juntos.",
+  "scripts": {
+    "install:frontend": "npm --prefix frontend install",
+    "backend": "cd backend && mvnw.cmd spring-boot:run",
+    "backend:unix": "cd backend && ./mvnw spring-boot:run",
+    "frontend": "npm --prefix frontend run dev",
+    "all": "concurrently -n backend,frontend -c blue,green \"npm run backend\" \"npm run frontend\"",
+    "all:unix": "concurrently -n backend,frontend -c blue,green \"npm run backend:unix\" \"npm run frontend\"",
+    "dev": "npm run all",
+    "build": "npm --prefix frontend run build && cd backend && mvnw.cmd clean package",
+    "test": "cd backend && mvnw.cmd test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

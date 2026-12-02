@@ -1,0 +1,43 @@
+# ===== Variáveis de ambiente / segredos =====
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env
+# Arquivo de propriedades local com senha (NÃO versionar)
+backend/src/main/resources/application-local.properties
+backend/src/main/resources/application.properties.local
+
+# ===== Node / Frontend =====
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+
+# ===== Java / Maven / Backend =====
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+
+# ===== IDEs =====
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+
+# ===== Logs =====
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ===== Sistema operacional =====
+.DS_Store
+Thumbs.db
+desktop.ini
