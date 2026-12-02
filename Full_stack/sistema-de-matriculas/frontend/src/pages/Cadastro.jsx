@@ -78,8 +78,8 @@ export default function Cadastro() {
       <div className="login-card">
         <div className="login-header">
           <div className="login-logo">🎓</div>
-          <h1 className="login-titulo">Criar conta</h1>
-          <p className="login-descricao">Escolha o perfil e preencha seus dados</p>
+          <h1 className="login-titulo">Academus</h1>
+          <p className="login-descricao">Criar conta · escolha o perfil e preencha seus dados</p>
         </div>
 
         {erro && <Alerta tipo="erro" onFechar={() => setErro('')}>{erro}</Alerta>}

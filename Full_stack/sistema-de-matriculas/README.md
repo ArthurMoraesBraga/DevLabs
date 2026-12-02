@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>🎓 Sistema de Matrículas — Gestão Acadêmica Semestral 📚</h1>
+<h1>🎓 Academus — Sistema de Matrículas 📚</h1>
 
 <p>
   Sistema web para gestão das matrículas de um semestre: a secretaria mantém

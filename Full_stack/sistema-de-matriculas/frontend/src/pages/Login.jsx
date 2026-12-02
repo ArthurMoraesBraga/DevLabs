@@ -38,8 +38,8 @@ export default function Login() {
       <div className="login-card">
         <div className="login-header">
           <div className="login-logo">🎓</div>
-          <h1 className="login-titulo">Sistema de Matrículas</h1>
-          <p className="login-descricao">Entre com seu usuário e senha</p>
+          <h1 className="login-titulo">Academus</h1>
+          <p className="login-descricao">Sistema de Matrículas · entre com seu usuário e senha</p>
         </div>
 
         {sucesso && <Alerta tipo="sucesso" onFechar={() => setSucesso('')}>{sucesso}</Alerta>}

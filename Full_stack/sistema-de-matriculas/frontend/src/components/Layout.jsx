@@ -48,7 +48,7 @@ export default function Layout({ children }) {
       <header className="header">
         <div className="header-logo">
           <span aria-hidden="true">🎓</span>
-          <span>Sistema de Matrículas</span>
+          <span>Academus</span>
         </div>
         <div className="header-acoes">
           <BotaoTema />
