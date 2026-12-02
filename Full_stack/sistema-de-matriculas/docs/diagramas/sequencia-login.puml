@@ -1,0 +1,25 @@
+@startuml sequencia-login
+' Diagrama de Sequencia - Login
+actor Usuario
+participant "Login (React)" as Front
+participant "AuthController" as Controller
+participant "AuthService" as Service
+participant "AuthenticationManager" as AuthM
+participant "UsuarioRepository" as Repo
+participant "JwtService" as Jwt
+
+Usuario -> Front : informa login e senha
+Front -> Controller : POST /api/auth/login
+Controller -> Service : login(loginRequest)
+Service -> AuthM : authenticate(login, senha)
+AuthM -> Repo : findByLogin(login)
+Repo --> AuthM : Usuario (hash BCrypt)
+AuthM --> Service : autenticado (ou BadCredentials)
+Service -> Jwt : gerarToken(usuario)
+Jwt --> Service : token JWT
+Service --> Controller : LoginResponse(token, nome, perfil)
+Controller --> Front : 200 OK + token
+Front -> Front : salva token e redireciona por perfil
+Front --> Usuario : painel do perfil
+
+@enduml

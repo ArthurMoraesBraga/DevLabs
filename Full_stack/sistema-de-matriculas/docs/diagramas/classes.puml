@@ -1,0 +1,149 @@
+@startuml classes
+' Diagrama de Classes - Sistema de Matriculas (bate com o codigo Java do backend)
+skinparam classAttributeIconSize 0
+hide empty members
+
+' ===================== ENUMS =====================
+enum Perfil {
+  ALUNO
+  PROFESSOR
+  SECRETARIA
+}
+
+enum StatusDisciplina {
+  ABERTA
+  LOTADA
+  ATIVA
+  CANCELADA
+}
+
+enum TipoMatricula {
+  OBRIGATORIA
+  OPTATIVA
+}
+
+enum StatusMatricula {
+  ATIVA
+  CANCELADA
+}
+
+' ===================== USUARIOS =====================
+abstract class Usuario {
+  - id : String
+  - nome : String
+  - login : String
+  - senha : String
+  - perfil : Perfil
+}
+
+class Aluno {
+  - matricula : String
+  + matricular(d : Disciplina, semestre : String, tipo : TipoMatricula) : Matricula
+  + cancelarMatricula(m : Matricula) : void
+}
+
+class Professor {
+  - disciplinasIds : List<String>
+  + leciona(disciplinaId : String) : boolean
+}
+
+class Secretaria {
+  + gerarCurriculo() : Curriculo
+}
+
+Usuario <|-- Aluno
+Usuario <|-- Professor
+Usuario <|-- Secretaria
+Usuario --> Perfil
+
+' ===================== DOMINIO ACADEMICO =====================
+class Curso {
+  - id : String
+  - nome : String
+  - creditos : int
+  - disciplinasIds : List<String>
+}
+
+class Disciplina {
+  - id : String
+  - codigo : String
+  - nome : String
+  - creditos : int
+  - valor : double
+  - semestre : String
+  - tipo : TipoMatricula
+  - status : StatusDisciplina
+  - capacidadeMaxima : int = 60
+  - minimoAlunos : int = 3
+  - totalMatriculados : int
+  + verificarVagas() : boolean
+  + registrarMatricula() : void
+  + removerMatricula() : void
+  + ativarOuCancelar() : StatusDisciplina
+}
+
+class Matricula {
+  - id : String
+  - alunoId : String
+  - disciplinaId : String
+  - semestre : String
+  - tipo : TipoMatricula
+  - status : StatusMatricula
+  - dataMatricula : LocalDateTime
+  + cancelar() : void
+  + isAtiva() : boolean
+}
+
+class PeriodoMatricula {
+  - id : String
+  - semestre : String
+  - dataInicio : LocalDate
+  - dataFim : LocalDate
+  - encerrado : boolean
+  + estaAberto() : boolean
+}
+
+class Curriculo {
+  - id : String
+  - semestre : String
+  - cursoId : String
+  - disciplinasIds : List<String>
+}
+
+' ===================== COBRANCA =====================
+interface SistemaCobranca {
+  + notificar(aluno : Aluno, semestre : String, matriculas : List<Matricula>) : Cobranca
+}
+
+class SistemaCobrancaImpl {
+  + notificar(aluno : Aluno, semestre : String, matriculas : List<Matricula>) : Cobranca
+}
+
+class Cobranca {
+  - id : String
+  - alunoId : String
+  - alunoNome : String
+  - semestre : String
+  - disciplinas : List<String>
+  - valor : double
+  - data : LocalDateTime
+}
+
+SistemaCobranca <|.. SistemaCobrancaImpl
+SistemaCobrancaImpl ..> Cobranca : cria
+
+' ===================== ASSOCIACOES =====================
+Aluno "1" --> "0..1" Curso : pertence
+Curso "1" o-- "*" Disciplina : composto por
+Disciplina "*" --> "0..1" Professor : lecionada por
+Disciplina --> StatusDisciplina
+Disciplina --> TipoMatricula
+Matricula "*" --> "1" Aluno
+Matricula "*" --> "1" Disciplina
+Matricula --> TipoMatricula
+Matricula --> StatusMatricula
+Curriculo "1" --> "1" Curso
+Curriculo "1" --> "*" Disciplina : oferta
+PeriodoMatricula "1" --> "*" Matricula : rege
+
+@enduml

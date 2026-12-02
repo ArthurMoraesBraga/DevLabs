@@ -1,0 +1,43 @@
+@startuml arquitetura
+' Diagrama de Arquitetura / Componentes - Sistema de Matriculas
+skinparam componentStyle rectangle
+skinparam rectangle {
+  BackgroundColor #e8f0f5
+  BorderColor #183b56
+}
+
+actor "Usuario\n(Aluno / Professor / Secretaria)" as Usuario
+
+node "Navegador" {
+  [Frontend React + Vite\n(React Router, Axios,\ninterceptor JWT)] as Front
+}
+
+node "Servidor de Aplicacao" {
+  package "API REST - Spring Boot 4" {
+    [Controllers\n(/api/auth, /api/aluno,\n/api/professor, /api/secretaria)] as Controller
+    [Security\n(Spring Security + JWT,\nfiltro + autorizacao por perfil)] as Security
+    [Services\n(regras de negocio)] as Service
+    [Repositories\n(Spring Data MongoDB)] as Repository
+    [SistemaCobranca\n(interface + impl)] as Cobranca
+  }
+}
+
+database "MongoDB Atlas\n(sistema_matriculas)" as Mongo
+
+Usuario --> Front : usa
+Front --> Security : HTTP + Bearer JWT
+Security --> Controller
+Controller --> Service
+Service --> Repository
+Service --> Cobranca : notificar()
+Cobranca --> Repository : grava Cobranca
+Repository --> Mongo : CRUD (documentos)
+
+note right of Cobranca
+  Sistema de Cobrancas (simulado):
+  grava a notificacao de cobranca
+  no MongoDB quando o aluno
+  confirma a matricula do semestre.
+end note
+
+@enduml

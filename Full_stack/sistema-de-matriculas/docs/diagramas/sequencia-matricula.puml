@@ -1,0 +1,35 @@
+@startuml sequencia-matricula
+' Diagrama de Sequencia - Matricula e Confirmacao (notifica cobranca)
+actor Aluno
+participant "Matricula (React)" as Front
+participant "AlunoController" as Controller
+participant "MatriculaService" as Service
+participant "PeriodoMatriculaRepository" as PeriodoRepo
+participant "MatriculaRepository" as MatRepo
+participant "DisciplinaRepository" as DiscRepo
+participant "SistemaCobranca" as Cobranca
+
+== Matricular em disciplina ==
+Aluno -> Front : clica em "Matricular"
+Front -> Controller : POST /api/aluno/matriculas
+Controller -> Service : matricular(alunoId, disciplinaId)
+Service -> PeriodoRepo : periodo aberto?
+Service -> MatRepo : ja matriculado? (regra 11)
+Service -> DiscRepo : tem vaga / status (regra 6)
+Service -> MatRepo : conta por tipo (regra 3: 4+2)
+Service -> MatRepo : save(matricula)
+Service -> DiscRepo : registrarMatricula() (pode LOTAR)
+Service --> Controller : MatriculaDTO
+Controller --> Front : 201 Created
+
+== Confirmar matricula do semestre ==
+Aluno -> Front : clica em "Confirmar matricula"
+Front -> Controller : POST /api/aluno/matriculas/confirmar
+Controller -> Service : confirmarMatricula(alunoId, semestre)
+Service -> MatRepo : matriculas ativas do semestre
+Service -> Cobranca : notificar(aluno, semestre, matriculas) (regra 8)
+Cobranca --> Service : Cobranca (gravada no MongoDB)
+Service --> Controller : CobrancaDTO
+Controller --> Front : cobranca gerada (valor + disciplinas)
+
+@enduml

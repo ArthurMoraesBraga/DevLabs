@@ -1,0 +1,57 @@
+@startuml casos-de-uso
+' Diagrama de Casos de Uso - Sistema de Matriculas (LAB03 DIAW / PUC Minas)
+left to right direction
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+
+actor "Aluno" as Aluno
+actor "Professor" as Professor
+actor "Secretaria" as Secretaria
+actor "Sistema de Cobrancas" as Cobranca
+
+rectangle "Sistema de Matriculas" {
+  usecase "Fazer Login" as UC_Login
+  usecase "Matricular em Disciplina" as UC_Matricular
+  usecase "Cancelar Matricula" as UC_Cancelar
+  usecase "Confirmar Matricula do Semestre" as UC_Confirmar
+  usecase "Consultar Alunos da Disciplina" as UC_ConsultarAlunos
+  usecase "Gerar Curriculo" as UC_Curriculo
+  usecase "Manter Disciplinas" as UC_Disciplinas
+  usecase "Manter Professores" as UC_Professores
+  usecase "Manter Alunos" as UC_Alunos
+  usecase "Manter Cursos" as UC_Cursos
+  usecase "Gerenciar Periodo de Matricula" as UC_Periodo
+  usecase "Encerrar Periodo" as UC_Encerrar
+  usecase "Notificar Cobranca" as UC_Notificar
+  usecase "Consultar Cobrancas" as UC_ConsultarCobrancas
+}
+
+' Todos os perfis fazem login
+Aluno --> UC_Login
+Professor --> UC_Login
+Secretaria --> UC_Login
+
+' Aluno
+Aluno --> UC_Matricular
+Aluno --> UC_Cancelar
+Aluno --> UC_Confirmar
+Aluno --> UC_ConsultarCobrancas
+
+' Professor
+Professor --> UC_ConsultarAlunos
+
+' Secretaria
+Secretaria --> UC_Curriculo
+Secretaria --> UC_Disciplinas
+Secretaria --> UC_Professores
+Secretaria --> UC_Alunos
+Secretaria --> UC_Cursos
+Secretaria --> UC_Periodo
+Secretaria --> UC_Encerrar
+Secretaria --> UC_ConsultarCobrancas
+
+' Confirmar matricula dispara a notificacao de cobranca
+UC_Confirmar ..> UC_Notificar : <<include>>
+UC_Notificar --> Cobranca
+
+@enduml
