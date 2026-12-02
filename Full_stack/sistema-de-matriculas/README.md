@@ -860,16 +860,22 @@ Para gerar o pacote (compila e roda os testes):
 
 Este projeto é distribuído sob a **[Licença MIT](./LICENSE)**.
 
-<h3>👨‍💻 Desenvolvedor</h3>
+<div align="center">
 
-<p><strong>Arthur Moraes</strong></p>
+  <h3>👨‍💻 Desenvolvedor</h3>
 
-<p>Engenharia de Software | PUC Minas</p>
+  <p>
+    <strong>Arthur Moraes</strong><br>
+    Engenharia de Software · PUC Minas
+  </p>
 
-<a href="https://github.com/ArthurMoraesBraga">
-  <img src="https://img.shields.io/badge/GitHub-ArthurMoraesBraga-181717?style=for-the-badge&logo=github" alt="GitHub"/>
-</a>
+  <a href="https://github.com/ArthurMoraesBraga">
+    <img src="https://img.shields.io/badge/GitHub-ArthurMoraesBraga-181717?style=for-the-badge&logo=github" alt="GitHub">
+  </a>
 
-<p>Desenvolvido com React ⚛️ e Spring Boot 🍃</p>
+  <p>
+    Desenvolvido com <strong>React</strong> ⚛️ e <strong>Spring Boot</strong> 🍃
+  </p>
 
+</div>
 </div>
