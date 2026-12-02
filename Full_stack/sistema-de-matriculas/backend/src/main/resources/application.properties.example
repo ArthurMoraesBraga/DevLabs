@@ -1,19 +1,37 @@
 spring.application.name=sistema-matriculas
 
+# ==========================================================================
+# MODELO de configuracao. O application.properties real NAO e versionado
+# (esta no .gitignore). Ao clonar o projeto, copie este arquivo:
+#
+#   Windows:  copy application.properties.example application.properties
+#   Linux/Mac: cp application.properties.example application.properties
+#
+# e ajuste conforme necessario.
+# ==========================================================================
+
+# ===== Importa o arquivo backend/.env (se existir) =====
+# Com isso, MONGODB_URI e JWT_SECRET podem vir de um arquivo backend/.env,
+# alem das variaveis de ambiente do sistema. "optional:" evita erro se nao existir.
+spring.config.import=optional:file:.env[.properties]
+
 # ===== MongoDB Atlas =====
-# Opção A (recomendada): manter a URI em variável de ambiente, como no
-# application.properties padrão deste projeto:
-#
-#   spring.data.mongodb.uri=${MONGODB_URI}
-#
-# Opção B (apenas local, NÃO versionar): colocar a URI diretamente aqui.
-# Substitua <db_password> pela senha do usuário do banco (sem os sinais < >).
-spring.data.mongodb.uri=mongodb+srv://arthurmbaam_db_user:<db_password>@arthurmoraes.txvukfs.mongodb.net/
+# Opcao A (recomendada): manter a URI em variavel de ambiente (MONGODB_URI),
+# seja no sistema ou no arquivo backend/.env.
+spring.data.mongodb.uri=${MONGODB_URI}
 spring.data.mongodb.database=sistema_matriculas
+spring.data.mongodb.auto-index-creation=true
+#
+# Opcao B (apenas local, NAO versionar): colocar a URI diretamente aqui,
+# substituindo <db_password> pela senha do usuario do banco (sem os sinais < >).
+# spring.data.mongodb.uri=mongodb+srv://arthurmbaam_db_user:<db_password>@arthurmoraes.txvukfs.mongodb.net/
 
 # ===== JWT =====
-jwt.secret=troque_por_uma_chave_longa_e_segura
+jwt.secret=${JWT_SECRET}
 jwt.expiration-ms=86400000
 
 # ===== Servidor =====
 server.port=8080
+
+# ===== Logs =====
+logging.level.org.springframework.data.mongodb.core.MongoTemplate=INFO

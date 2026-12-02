@@ -7,6 +7,8 @@ frontend/.env
 # Arquivo de propriedades local com senha (NÃO versionar)
 backend/src/main/resources/application-local.properties
 backend/src/main/resources/application.properties.local
+# application.properties ignorado a pedido (use o application.properties.example como modelo)
+backend/src/main/resources/application.properties
 
 # ===== Node / Frontend =====
 node_modules/
