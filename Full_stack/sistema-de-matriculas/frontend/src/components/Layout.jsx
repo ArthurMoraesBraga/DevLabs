@@ -1,5 +1,6 @@
 import { NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
+import BotaoTema from './BotaoTema.jsx'
 
 const MENUS = {
   SECRETARIA: [
@@ -50,6 +51,7 @@ export default function Layout({ children }) {
           <span>Sistema de Matrículas</span>
         </div>
         <div className="header-acoes">
+          <BotaoTema />
           <div className="usuario">
             <div className="usuario-avatar">{iniciais}</div>
             <div className="flex flex-col">

@@ -5,6 +5,7 @@ import br.pucminas.matriculas.model.enums.TipoMatricula;
 import br.pucminas.matriculas.repository.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -15,9 +16,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Popula o banco com dados iniciais na primeira execução (se estiver vazio):
- * 1 secretaria, 2 professores, 4 alunos, 1 curso, 8 disciplinas e 1 período
- * de matrícula aberto. Todas as senhas são "123456" (hash BCrypt).
+ * Popula o banco com dados iniciais: 1 secretaria, 2 professores, 4 alunos,
+ * 1 curso, as disciplinas (1º e 2º período importados das matérias reais do
+ * Canvas da PUC Minas; 3º e 4º período complementares) e 1 período de
+ * matrícula aberto. Todas as senhas são "123456" (hash BCrypt).
+ *
+ * <p>Por padrão o seed só roda com o banco vazio. Para forçar a recriação dos
+ * dados (apagando usuários, cursos, disciplinas, matrículas, períodos,
+ * currículos e cobranças), defina a variável de ambiente
+ * {@code SEED_FORCE=true}. Nenhuma nota é importada do Canvas — apenas os
+ * nomes das disciplinas, para efeito de matrícula.</p>
  */
 @Configuration
 public class DataSeeder {
@@ -26,6 +34,12 @@ public class DataSeeder {
 
     private static final String SENHA_PADRAO = "123456";
 
+    /** Semestre corrente (deve bater com SEMESTRE_ATUAL do front-end). */
+    private static final String SEMESTRE_ATUAL = "2026/2";
+
+    @Value("${seed.force:${SEED_FORCE:false}}")
+    private boolean forcarSeed;
+
     @Bean
     CommandLineRunner seed(UsuarioRepository usuarioRepository,
                            ProfessorRepository professorRepository,
@@ -33,16 +47,31 @@ public class DataSeeder {
                            CursoRepository cursoRepository,
                            DisciplinaRepository disciplinaRepository,
                            PeriodoMatriculaRepository periodoRepository,
+                           MatriculaRepository matriculaRepository,
+                           CurriculoRepository curriculoRepository,
+                           CobrancaRepository cobrancaRepository,
                            PasswordEncoder encoder) {
         return args -> {
-            if (usuarioRepository.count() > 0) {
-                log.info("Seed ignorado: o banco já contém dados.");
+            boolean vazio = usuarioRepository.count() == 0;
+
+            if (!vazio && !forcarSeed) {
+                log.info("Seed ignorado: o banco já contém dados. "
+                        + "Defina SEED_FORCE=true para recriar os dados iniciais.");
                 return;
             }
 
-            log.info("Executando seed inicial do Sistema de Matrículas...");
+            if (!vazio) {
+                log.warn("SEED_FORCE ativo: apagando dados existentes e recriando o seed...");
+                matriculaRepository.deleteAll();
+                cobrancaRepository.deleteAll();
+                curriculoRepository.deleteAll();
+                disciplinaRepository.deleteAll();
+                periodoRepository.deleteAll();
+                cursoRepository.deleteAll();
+                usuarioRepository.deleteAll();
+            }
 
-            String semestre = "2026/2";
+            log.info("Executando seed inicial do Sistema de Matrículas...");
 
             // ----- Secretaria -----
             Secretaria secretaria = new Secretaria("Secretaria Acadêmica", "secretaria",
@@ -61,30 +90,68 @@ public class DataSeeder {
             Curso curso = new Curso("Engenharia de Software", 3600);
             curso = cursoRepository.save(curso);
 
-            // ----- Disciplinas (6 obrigatórias + 2 optativas) -----
             List<Disciplina> disciplinas = new ArrayList<>();
-            disciplinas.add(novaDisciplina("ESW001", "Programação Web", 4, 850.0, semestre,
+
+            // ===== 1º período — matérias REAIS do Canvas (2026/1) =====
+            disciplinas.add(nova("ESW101", "Introdução à Computação", 4, 820.0, "2026/1",
                     TipoMatricula.OBRIGATORIA, professor1, curso));
-            disciplinas.add(novaDisciplina("ESW002", "Banco de Dados", 4, 850.0, semestre,
+            disciplinas.add(nova("ESW102", "Introdução à Algoritmos", 4, 850.0, "2026/1",
                     TipoMatricula.OBRIGATORIA, professor1, curso));
-            disciplinas.add(novaDisciplina("ESW003", "Engenharia de Requisitos", 4, 800.0, semestre,
+            disciplinas.add(nova("ESW103", "Fundamentos de Engenharia de Software", 4, 820.0, "2026/1",
                     TipoMatricula.OBRIGATORIA, professor2, curso));
-            disciplinas.add(novaDisciplina("ESW004", "Arquitetura de Software", 4, 900.0, semestre,
-                    TipoMatricula.OBRIGATORIA, professor2, curso));
-            disciplinas.add(novaDisciplina("ESW005", "Testes de Software", 2, 600.0, semestre,
+            disciplinas.add(nova("ESW104", "Desenvolvimento de Interfaces Web", 4, 800.0, "2026/1",
                     TipoMatricula.OBRIGATORIA, professor1, curso));
-            disciplinas.add(novaDisciplina("ESW006", "Gerência de Projetos", 2, 600.0, semestre,
+            disciplinas.add(nova("ESW105", "Computabilidade", 4, 780.0, "2026/1",
                     TipoMatricula.OBRIGATORIA, professor2, curso));
-            disciplinas.add(novaDisciplina("OPT001", "Computação em Nuvem", 2, 500.0, semestre,
+            disciplinas.add(nova("ESW106", "Filosofia: Lógica e Pensamento Crítico", 2, 520.0, "2026/1",
+                    TipoMatricula.OPTATIVA, professor2, curso));
+            disciplinas.add(nova("ESW107", "Trabalho Interdisciplinar: Desenvolvimento de Aplicações Web",
+                    2, 560.0, "2026/1", TipoMatricula.OPTATIVA, professor1, curso));
+
+            // ===== 2º período — matérias REAIS do Canvas (2026/2) = semestre atual =====
+            disciplinas.add(nova("ESW201", "Programação Modular", 4, 900.0, SEMESTRE_ATUAL,
+                    TipoMatricula.OBRIGATORIA, professor1, curso));
+            disciplinas.add(nova("ESW202", "Arquitetura de Computadores", 4, 880.0, SEMESTRE_ATUAL,
+                    TipoMatricula.OBRIGATORIA, professor2, curso));
+            disciplinas.add(nova("ESW203", "Computabilidade", 4, 860.0, SEMESTRE_ATUAL,
+                    TipoMatricula.OBRIGATORIA, professor1, curso));
+            disciplinas.add(nova("ESW204", "Interação Humano-Computador", 4, 840.0, SEMESTRE_ATUAL,
+                    TipoMatricula.OBRIGATORIA, professor2, curso));
+            disciplinas.add(nova("ESW205", "Desenvolvimento e Integração de Aplicações Web", 4, 950.0,
+                    SEMESTRE_ATUAL, TipoMatricula.OBRIGATORIA, professor1, curso));
+            disciplinas.add(nova("ESW206", "Introdução à Pesquisa em Informática", 2, 550.0,
+                    SEMESTRE_ATUAL, TipoMatricula.OPTATIVA, professor2, curso));
+            disciplinas.add(nova("ESW207", "Metodologias de Extensão Universitária", 2, 520.0,
+                    SEMESTRE_ATUAL, TipoMatricula.OPTATIVA, professor2, curso));
+            disciplinas.add(nova("ESW208", "Trabalho Interdisciplinar: Desenvolvimento Centrado no Usuário",
+                    2, 560.0, SEMESTRE_ATUAL, TipoMatricula.OPTATIVA, professor1, curso));
+
+            // ===== 3º período — complementares (inventadas, conforme autorizado) =====
+            disciplinas.add(nova("ESW301", "Estrutura de Dados", 4, 900.0, "2027/1",
+                    TipoMatricula.OBRIGATORIA, professor1, curso));
+            disciplinas.add(nova("ESW302", "Banco de Dados", 4, 900.0, "2027/1",
+                    TipoMatricula.OBRIGATORIA, professor2, curso));
+            disciplinas.add(nova("ESW303", "Programação Orientada a Objetos", 4, 900.0, "2027/1",
+                    TipoMatricula.OBRIGATORIA, professor1, curso));
+            disciplinas.add(nova("ESW304", "Engenharia de Requisitos", 4, 850.0, "2027/1",
+                    TipoMatricula.OBRIGATORIA, professor2, curso));
+
+            // ===== 4º período — complementares (inventadas) =====
+            disciplinas.add(nova("ESW401", "Arquitetura de Software", 4, 920.0, "2027/2",
+                    TipoMatricula.OBRIGATORIA, professor2, curso));
+            disciplinas.add(nova("ESW402", "Testes de Software", 2, 650.0, "2027/2",
+                    TipoMatricula.OBRIGATORIA, professor1, curso));
+            disciplinas.add(nova("ESW403", "Gerência de Projetos de Software", 2, 650.0, "2027/2",
+                    TipoMatricula.OBRIGATORIA, professor2, curso));
+            disciplinas.add(nova("ESW404", "Computação em Nuvem", 2, 600.0, "2027/2",
                     TipoMatricula.OPTATIVA, professor1, curso));
-            disciplinas.add(novaDisciplina("OPT002", "Introdução à Inteligência Artificial", 2, 500.0, semestre,
+            disciplinas.add(nova("ESW405", "Introdução à Inteligência Artificial", 2, 600.0, "2027/2",
                     TipoMatricula.OPTATIVA, professor2, curso));
 
             disciplinas = disciplinaRepository.saveAll(disciplinas);
 
             // Vincula disciplinas ao curso e aos professores.
-            List<String> idsDisciplinas = disciplinas.stream().map(Disciplina::getId).toList();
-            curso.setDisciplinasIds(idsDisciplinas);
+            curso.setDisciplinasIds(disciplinas.stream().map(Disciplina::getId).toList());
             cursoRepository.save(curso);
 
             List<String> doProf1 = new ArrayList<>();
@@ -112,22 +179,22 @@ public class DataSeeder {
                 alunoRepository.save(aluno);
             }
 
-            // ----- Período de matrícula aberto -----
+            // ----- Período de matrícula aberto (semestre atual) -----
             PeriodoMatricula periodo = new PeriodoMatricula(
-                    semestre,
+                    SEMESTRE_ATUAL,
                     LocalDate.now().minusDays(1),
                     LocalDate.now().plusMonths(1));
             periodoRepository.save(periodo);
 
             log.info("Seed concluído: 1 secretaria, 2 professores, 4 alunos, 1 curso, "
                     + "{} disciplinas e 1 período de matrícula aberto ({}).",
-                    disciplinas.size(), semestre);
+                    disciplinas.size(), SEMESTRE_ATUAL);
         };
     }
 
-    private Disciplina novaDisciplina(String codigo, String nome, int creditos, double valor,
-                                      String semestre, TipoMatricula tipo,
-                                      Professor professor, Curso curso) {
+    private Disciplina nova(String codigo, String nome, int creditos, double valor,
+                            String semestre, TipoMatricula tipo,
+                            Professor professor, Curso curso) {
         Disciplina d = new Disciplina(codigo, nome, creditos, valor, semestre, tipo);
         d.setProfessor(professor);
         d.setCurso(curso);

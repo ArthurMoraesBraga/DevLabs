@@ -1,16 +1,19 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
 import { ROTA_INICIAL_POR_PERFIL } from '../config.js'
 import { extrairMensagemErro } from '../services/api.js'
 import Alerta from '../components/Alerta.jsx'
+import BotaoTema from '../components/BotaoTema.jsx'
 
 export default function Login() {
   const { login } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
   const [loginUsuario, setLoginUsuario] = useState('')
   const [senha, setSenha] = useState('')
   const [erro, setErro] = useState('')
+  const [sucesso, setSucesso] = useState(location.state?.sucesso || '')
   const [carregando, setCarregando] = useState(false)
 
   async function enviar(e) {
@@ -29,6 +32,9 @@ export default function Login() {
 
   return (
     <div className="login">
+      <div style={{ position: 'fixed', top: '1rem', right: '1rem' }}>
+        <BotaoTema />
+      </div>
       <div className="login-card">
         <div className="login-header">
           <div className="login-logo">🎓</div>
@@ -36,6 +42,7 @@ export default function Login() {
           <p className="login-descricao">Entre com seu usuário e senha</p>
         </div>
 
+        {sucesso && <Alerta tipo="sucesso" onFechar={() => setSucesso('')}>{sucesso}</Alerta>}
         {erro && <Alerta tipo="erro" onFechar={() => setErro('')}>{erro}</Alerta>}
 
         <form className="formulario" onSubmit={enviar} style={{ marginTop: '1rem' }}>
@@ -73,6 +80,10 @@ export default function Login() {
             {carregando ? 'Entrando...' : 'Entrar'}
           </button>
         </form>
+
+        <p className="texto-secundario" style={{ marginTop: '1rem', textAlign: 'center' }}>
+          Não tem conta? <Link to="/cadastro" className="botao-texto">Cadastre-se</Link>
+        </p>
       </div>
     </div>
   )

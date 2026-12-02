@@ -5,6 +5,7 @@ import RotaProtegida from './components/RotaProtegida.jsx'
 import Layout from './components/Layout.jsx'
 
 import Login from './pages/Login.jsx'
+import Cadastro from './pages/Cadastro.jsx'
 
 // Secretaria
 import SecretariaPainel from './pages/secretaria/Painel.jsx'
@@ -42,6 +43,7 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Inicio />} />
       <Route path="/login" element={<Login />} />
+      <Route path="/cadastro" element={<Cadastro />} />
 
       {/* Secretaria */}
       <Route path="/secretaria" element={<Protegida perfil="SECRETARIA"><SecretariaPainel /></Protegida>} />

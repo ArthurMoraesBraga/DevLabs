@@ -23,6 +23,12 @@ export function AuthProvider({ children }) {
     return dadosUsuario
   }
 
+  // Apenas cria a conta. NÃO autentica automaticamente: o usuário é levado
+  // para a tela de login para então entrar com as credenciais criadas.
+  async function registrar(dados) {
+    await api.post('/auth/registrar', dados)
+  }
+
   function logout() {
     localStorage.removeItem('token')
     localStorage.removeItem('usuario')
@@ -30,7 +36,7 @@ export function AuthProvider({ children }) {
   }
 
   const valor = useMemo(
-    () => ({ usuario, autenticado: !!usuario, login, logout }),
+    () => ({ usuario, autenticado: !!usuario, login, registrar, logout }),
     [usuario],
   )
 

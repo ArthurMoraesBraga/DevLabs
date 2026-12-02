@@ -68,6 +68,83 @@
 
 	/* Transicoes */
 	--transicao: 0.2s ease;
+
+	/* Esquema de cores nativo (inputs, scrollbars) */
+	color-scheme: light;
+}
+
+/* ========================================
+   1.1 TEMA ESCURO
+   ======================================== */
+:root[data-tema="escuro"] {
+	/* Cores principais */
+	--cor-primaria: #7cb2e0;
+	--cor-primaria-hover: #9cc6ec;
+	--cor-primaria-clara: #1b2b3a;
+
+	/* Cores de apoio */
+	--cor-destaque: #3fb891;
+	--cor-destaque-hover: #5ccfa8;
+	--cor-destaque-clara: #16352b;
+
+	/* Cores de status */
+	--cor-sucesso: #4dc79c;
+	--cor-sucesso-fundo: #13332a;
+	--cor-aviso: #e0b24d;
+	--cor-aviso-fundo: #352c15;
+	--cor-erro: #e06b6b;
+	--cor-erro-hover: #ec8585;
+	--cor-erro-fundo: #3a1e1e;
+	--cor-info: #6aa6e0;
+	--cor-info-fundo: #16293d;
+
+	/* Cores neutras */
+	--cor-fundo: #0f172a;
+	--cor-superficie: #1e293b;
+	--cor-borda: #334155;
+	--cor-texto: #e2e8f0;
+	--cor-texto-secundario: #94a3b8;
+	--cor-texto-desativado: #64748b;
+
+	/* Sombras */
+	--sombra-card: 0 2px 8px rgb(0 0 0 / 30%);
+	--sombra-modal: 0 12px 40px rgb(0 0 0 / 55%);
+
+	color-scheme: dark;
+}
+
+/* Botao de alternar tema */
+.botao-tema {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 42px;
+	height: 42px;
+	padding: 0;
+	border: 1px solid var(--cor-borda);
+	border-radius: var(--raio-medio);
+	background-color: var(--cor-superficie);
+	color: var(--cor-texto);
+	font-size: 1.125rem;
+	line-height: 1;
+	transition: background-color var(--transicao), border-color var(--transicao);
+}
+
+.botao-tema:hover {
+	background-color: var(--cor-fundo);
+	border-color: var(--cor-primaria);
+}
+
+/* No tema escuro as cores de acao sao claras; usa texto escuro para contraste. */
+:root[data-tema="escuro"] .botao-primario,
+:root[data-tema="escuro"] .botao-sucesso,
+:root[data-tema="escuro"] .botao-perigo,
+:root[data-tema="escuro"] .login-logo {
+	color: #0f172a;
+}
+
+:root[data-tema="escuro"] ::selection {
+	color: #0f172a;
 }
 
 /* ========================================
