@@ -4,6 +4,7 @@
   "private": true,
   "description": "Monorepo do Sistema de Matrículas (LAB03 - DIAW / PUC Minas). Scripts para rodar backend (Spring Boot) e frontend (React + Vite) juntos.",
   "scripts": {
+    "setup": "npm install && npm --prefix frontend install",
     "install:frontend": "npm --prefix frontend install",
     "backend": "cd backend && mvnw.cmd spring-boot:run",
     "backend:unix": "cd backend && ./mvnw spring-boot:run",
