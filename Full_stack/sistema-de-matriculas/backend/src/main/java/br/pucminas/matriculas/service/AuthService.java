@@ -7,7 +7,10 @@ import br.pucminas.matriculas.exception.RecursoNaoEncontradoException;
 import br.pucminas.matriculas.exception.RegraNegocioException;
 import br.pucminas.matriculas.model.Aluno;
 import br.pucminas.matriculas.model.Curso;
+import br.pucminas.matriculas.model.Professor;
+import br.pucminas.matriculas.model.Secretaria;
 import br.pucminas.matriculas.model.Usuario;
+import br.pucminas.matriculas.model.enums.Perfil;
 import br.pucminas.matriculas.repository.AlunoRepository;
 import br.pucminas.matriculas.repository.CursoRepository;
 import br.pucminas.matriculas.repository.UsuarioRepository;
@@ -61,23 +64,46 @@ public class AuthService {
     }
 
     /**
-     * Auto-cadastro público de aluno. Após criar, já devolve o token para
-     * autenticar o usuário recém-registrado (login automático).
+     * Auto-cadastro público. Cria o usuário conforme o perfil informado
+     * (ALUNO, PROFESSOR ou SECRETARIA; padrão ALUNO) e já devolve o token.
      */
     public LoginResponse registrar(RegistroRequest request) {
         if (usuarioRepository.existsByLogin(request.login())) {
             throw new RegraNegocioException("Já existe um usuário com este login.");
         }
 
-        Aluno aluno = new Aluno();
-        aluno.setNome(request.nome());
-        aluno.setLogin(request.login());
-        aluno.setSenha(passwordEncoder.encode(request.senha()));
-        aluno.setMatricula(request.matricula());
-        aluno.setCurso(resolverCurso(request.cursoId()));
+        Perfil perfil = parsePerfil(request.perfil());
+        String senhaHash = passwordEncoder.encode(request.senha());
 
-        Aluno salvo = alunoRepository.save(aluno);
+        Usuario salvo = switch (perfil) {
+            case PROFESSOR -> usuarioRepository.save(
+                    new Professor(request.nome(), request.login(), senhaHash));
+            case SECRETARIA -> usuarioRepository.save(
+                    new Secretaria(request.nome(), request.login(), senhaHash));
+            case ALUNO -> {
+                Aluno aluno = new Aluno();
+                aluno.setNome(request.nome());
+                aluno.setLogin(request.login());
+                aluno.setSenha(senhaHash);
+                aluno.setMatricula(request.matricula());
+                aluno.setCurso(resolverCurso(request.cursoId()));
+                yield alunoRepository.save(aluno);
+            }
+        };
+
         return montarResposta(salvo);
+    }
+
+    private Perfil parsePerfil(String perfil) {
+        if (perfil == null || perfil.isBlank()) {
+            return Perfil.ALUNO;
+        }
+        try {
+            return Perfil.valueOf(perfil.trim().toUpperCase());
+        } catch (IllegalArgumentException e) {
+            throw new RegraNegocioException(
+                    "Perfil inválido. Use ALUNO, PROFESSOR ou SECRETARIA.");
+        }
     }
 
     private Curso resolverCurso(String cursoId) {

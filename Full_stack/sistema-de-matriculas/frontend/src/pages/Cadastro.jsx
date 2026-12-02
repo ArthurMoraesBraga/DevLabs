@@ -5,7 +5,15 @@ import api, { extrairMensagemErro } from '../services/api.js'
 import Alerta from '../components/Alerta.jsx'
 import BotaoTema from '../components/BotaoTema.jsx'
 
-const VAZIO = { nome: '', login: '', senha: '', confirmarSenha: '', matricula: '', cursoId: '' }
+const VAZIO = {
+  nome: '',
+  login: '',
+  senha: '',
+  confirmarSenha: '',
+  matricula: '',
+  cursoId: '',
+  perfil: 'ALUNO',
+}
 
 export default function Cadastro() {
   const { registrar } = useAuth()
@@ -14,6 +22,8 @@ export default function Cadastro() {
   const [cursos, setCursos] = useState([])
   const [erro, setErro] = useState('')
   const [carregando, setCarregando] = useState(false)
+
+  const ehAluno = form.perfil === 'ALUNO'
 
   useEffect(() => {
     api.get('/auth/cursos').then((r) => setCursos(r.data)).catch(() => {})
@@ -34,16 +44,21 @@ export default function Cadastro() {
       setErro('A senha deve ter pelo menos 6 caracteres.')
       return
     }
+    if (ehAluno && !form.matricula.trim()) {
+      setErro('A matrícula é obrigatória para alunos.')
+      return
+    }
     setCarregando(true)
     try {
       await registrar({
         nome: form.nome.trim(),
         login: form.login.trim(),
         senha: form.senha,
-        matricula: form.matricula.trim(),
-        cursoId: form.cursoId || null,
+        perfil: form.perfil,
+        // matrícula e curso só fazem sentido para aluno
+        matricula: ehAluno ? form.matricula.trim() : null,
+        cursoId: ehAluno ? form.cursoId || null : null,
       })
-      // Cadastro feito: leva para o login com mensagem de sucesso.
       navigate('/login', {
         replace: true,
         state: { sucesso: 'Conta criada com sucesso! Faça login para entrar.' },
@@ -63,13 +78,29 @@ export default function Cadastro() {
       <div className="login-card">
         <div className="login-header">
           <div className="login-logo">🎓</div>
-          <h1 className="login-titulo">Criar conta de aluno</h1>
-          <p className="login-descricao">Preencha seus dados para se cadastrar</p>
+          <h1 className="login-titulo">Criar conta</h1>
+          <p className="login-descricao">Escolha o perfil e preencha seus dados</p>
         </div>
 
         {erro && <Alerta tipo="erro" onFechar={() => setErro('')}>{erro}</Alerta>}
 
         <form className="formulario" onSubmit={enviar} style={{ marginTop: '1rem' }}>
+          <div className="campo">
+            <label className="campo-label" htmlFor="perfil">
+              Perfil <span className="campo-obrigatorio">*</span>
+            </label>
+            <select
+              id="perfil"
+              className="select"
+              value={form.perfil}
+              onChange={(e) => alterar('perfil', e.target.value)}
+            >
+              <option value="ALUNO">Aluno</option>
+              <option value="PROFESSOR">Professor</option>
+              <option value="SECRETARIA">Secretaria</option>
+            </select>
+          </div>
+
           <div className="campo">
             <label className="campo-label" htmlFor="nome">
               Nome completo <span className="campo-obrigatorio">*</span>
@@ -84,18 +115,39 @@ export default function Cadastro() {
             />
           </div>
 
-          <div className="campo">
-            <label className="campo-label" htmlFor="matricula">
-              Matrícula <span className="campo-obrigatorio">*</span>
-            </label>
-            <input
-              id="matricula"
-              className="input"
-              value={form.matricula}
-              onChange={(e) => alterar('matricula', e.target.value)}
-              required
-            />
-          </div>
+          {ehAluno && (
+            <>
+              <div className="campo">
+                <label className="campo-label" htmlFor="matricula">
+                  Matrícula <span className="campo-obrigatorio">*</span>
+                </label>
+                <input
+                  id="matricula"
+                  className="input"
+                  value={form.matricula}
+                  onChange={(e) => alterar('matricula', e.target.value)}
+                  required={ehAluno}
+                />
+              </div>
+
+              <div className="campo">
+                <label className="campo-label" htmlFor="curso">Curso</label>
+                <select
+                  id="curso"
+                  className="select"
+                  value={form.cursoId}
+                  onChange={(e) => alterar('cursoId', e.target.value)}
+                >
+                  <option value="">— Selecione (opcional) —</option>
+                  {cursos.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.nome}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </>
+          )}
 
           <div className="campo">
             <label className="campo-label" htmlFor="login">
@@ -108,23 +160,6 @@ export default function Cadastro() {
               onChange={(e) => alterar('login', e.target.value)}
               required
             />
-          </div>
-
-          <div className="campo">
-            <label className="campo-label" htmlFor="curso">Curso</label>
-            <select
-              id="curso"
-              className="select"
-              value={form.cursoId}
-              onChange={(e) => alterar('cursoId', e.target.value)}
-            >
-              <option value="">— Selecione (opcional) —</option>
-              {cursos.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.nome}
-                </option>
-              ))}
-            </select>
           </div>
 
           <div className="campo">
