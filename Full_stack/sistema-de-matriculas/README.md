@@ -1,92 +1,190 @@
-# 🎓 Sistema de Matrículas 👨‍💻
+<div align="center">
 
-> [!NOTE]
-> Sistema web para gestão de matrículas acadêmicas de um semestre: a secretaria mantém cursos, disciplinas, professores e alunos e gerencia os períodos de matrícula; o aluno se matricula em disciplinas (respeitando limites e vagas) e é cobrado ao confirmar; o professor acompanha os alunos de cada turma.
+<h1>🎓 Sistema de Matrículas — Gestão Acadêmica Semestral 📚</h1>
 
-<p align="center">
-  <img src="docs/diagramas/img/arquitetura.svg" alt="Logo / Arquitetura do Sistema de Matrículas" width="420"/>
+<p>
+  Sistema web para gestão das matrículas de um semestre: a secretaria mantém
+  cursos, disciplinas, professores e alunos e controla os períodos de matrícula;
+  o aluno se matricula respeitando limites e vagas e é cobrado ao confirmar;
+  o professor acompanha os alunos de cada turma.
 </p>
 
-Trabalho **LAB03** da disciplina **DIAW — Desenvolvimento e Integração de Aplicações Web**, Engenharia de Software, **PUC Minas**. Prof. **João Paulo Carneiro Aramuni**.
+<div align="center">
+  <img
+    src="https://visitor-badge.laobi.icu/badge?page_id=ArthurMoraesBraga.SistemaDeMatriculas"
+    alt="Contador de visitas"
+  />
+  <br>
+  <img
+    src="https://skillicons.dev/icons?i=react,vite,java,spring,maven,mongodb,git,github"
+    alt="Tecnologias utilizadas"
+  />
+</div>
+
+<p>
+  <strong>React • Vite • Java • Spring Boot • Spring Data MongoDB • MongoDB Atlas • JWT</strong>
+</p>
+
+</div>
+
+---
+
+<table>
+  <tr>
+    <td width="800px">
+      <div align="justify">
+        O <b>Sistema de Matrículas</b> foi desenvolvido no <b>Laboratório 03</b> da disciplina <b>Desenvolvimento e Integração de Aplicações Web (DIAW)</b> do curso de <b>Engenharia de Software da PUC Minas</b>, sob orientação do <a href="https://github.com/joaopauloaramuni">Prof. Dr. João Paulo Aramuni</a>. O sistema informatiza as matrículas de uma universidade: a <i>secretaria</i> gera o currículo do semestre e mantém disciplinas, professores, alunos e cursos; os <i>alunos</i> se matriculam em até <b>4 disciplinas obrigatórias e 2 optativas</b> durante o período de matrícula; e os <i>professores</i> consultam os alunos de cada disciplina. Cada disciplina aceita até <b>60 alunos</b> e só é <b>ativada</b> se tiver pelo menos <b>3 inscritos</b> ao fim do período. Ao confirmar a matrícula, o <b>sistema de cobranças</b> é notificado. O back-end usa <b>Spring Boot</b> em camadas com persistência no <b>MongoDB Atlas</b> via <b>Spring Data MongoDB</b>, e o front-end usa <b>React + Vite</b>.
+      </div>
+    </td>
+    <td>
+      <div>
+        <img src="https://joaopauloaramuni.github.io/image/logo_ES_vertical.png" alt="Logo Engenharia de Software PUC Minas" width="120px"/>
+      </div>
+    </td>
+  </tr>
+</table>
 
 ---
 
 ## 🚧 Status do Projeto
 
-> ✅ Concluído — backend, frontend, diagramas e documentação.
+[![Versão](https://img.shields.io/badge/Versão-v1.0.0-blue?style=for-the-badge)](#) ![Status](https://img.shields.io/badge/Status-Funcional-269B65?style=for-the-badge) ![Java](https://img.shields.io/badge/Java-25-007ec6?style=for-the-badge&logo=openjdk&logoColor=white) ![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.0.x-007ec6?style=for-the-badge&logo=springboot&logoColor=white) ![Maven](https://img.shields.io/badge/Maven-Wrapper-007ec6?style=for-the-badge&logo=apachemaven&logoColor=white) ![React](https://img.shields.io/badge/React-18-007ec6?style=for-the-badge&logo=react&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-6-007ec6?style=for-the-badge&logo=vite&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white) ![Licença](https://img.shields.io/badge/Licença-MIT-007ec6?style=for-the-badge&logo=opensourceinitiative)
 
-![Java](https://img.shields.io/badge/Java-25-orange)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.0.x-brightgreen)
-![Maven](https://img.shields.io/badge/Maven-Wrapper-blue)
-![React](https://img.shields.io/badge/React-18-61dafb)
-![Vite](https://img.shields.io/badge/Vite-6-646cff)
-![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248)
-![License](https://img.shields.io/badge/license-MIT-black)
+| Etapa do laboratório | Situação |
+| :--- | :---: |
+| Modelo de Análise (Casos de Uso + Histórias de Usuário no README) | ✅ Concluída |
+| Projeto Estrutural (Diagrama de Classes + projeto Spring Boot com classes, atributos e métodos) | ✅ Concluída |
+| Autenticação (login de alunos, professores e secretaria com validação de senha) | ✅ Concluída |
+| Protótipo: matrícula, cancelamento, vagas e cobrança | ✅ Concluído |
+| Persistência no MongoDB Atlas via Spring Data MongoDB | ✅ Concluída |
+| Testes unitários das regras de negócio (JUnit 5 + Mockito) | ✅ Concluídos |
+| Correção dos diagramas conforme feedback em aula | 🔄 Contínua |
 
 ---
 
-## ▪ Índice
-
-- [🔗 Links Úteis](#-links-úteis)
-- [📝 Sobre o Projeto](#-sobre-o-projeto)
-- [▪ Histórias de Usuário](#-histórias-de-usuário)
-- [▪ Modelos UML](#-modelos-uml)
-- [· Funcionalidades Principais](#-funcionalidades-principais)
-- [🛠 Tecnologias Utilizadas](#-tecnologias-utilizadas)
-- [🏗 Arquitetura](#-arquitetura)
-- [📏 Regras de Negócio](#-regras-de-negócio)
-- [🔧 Instalação e Execução](#-instalação-e-execução)
-- [🔑 Variáveis de Ambiente](#-variáveis-de-ambiente)
-- [🍃 Configuração do MongoDB Atlas](#-configuração-do-mongodb-atlas)
-- [⚡ Como Executar](#-como-executar)
-- [👤 Usuários de Teste](#-usuários-de-teste)
-- [🌐 Endpoints da API](#-endpoints-da-api)
-- [📂 Estrutura de Pastas](#-estrutura-de-pastas)
-- [🎥 Demonstração](#-demonstração)
-- [🧪 Testes](#-testes)
-- [▪ Documentações Utilizadas](#-documentações-utilizadas)
-- [👥 Autores](#-autores)
-- [🤝 Contribuição](#-contribuição)
-- [🙏 Agradecimentos](#-agradecimentos)
-- [⚖ Licença](#-licença)
+## 📚 Índice
+- [Links Úteis](#-links-úteis)
+- [Sobre o Projeto](#-sobre-o-projeto)
+- [Funcionalidades Principais](#-funcionalidades-principais)
+- [Histórias de Usuário](#-histórias-de-usuário)
+- [Tecnologias Utilizadas](#-tecnologias-utilizadas)
+- [Arquitetura](#-arquitetura)
+  - [Diagramas](#diagramas)
+- [Instalação e Execução](#-instalação-e-execução)
+  - [Pré-requisitos](#pré-requisitos)
+  - [Variáveis de Ambiente](#-variáveis-de-ambiente)
+    - [1 Back-end (Spring Boot)](#1-back-end-spring-boot)
+    - [2 Front-end (React, Vite)](#2-front-end-react-vite)
+  - [Instalação de Dependências](#-instalação-de-dependências)
+    - [Front-end (React)](#front-end-react)
+    - [Back-end (Spring Boot)](#back-end-spring-boot)
+  - [Inicialização do Banco de Dados (MongoDB Atlas)](#-inicialização-do-banco-de-dados-mongodb-atlas)
+  - [Como Executar a Aplicação](#-como-executar-a-aplicação)
+    - [Terminal 1: Back-end (Spring Boot)](#terminal-1-back-end-spring-boot)
+    - [Terminal 2: Front-end (React, Vite)](#terminal-2-front-end-react-vite)
+- [Deploy](#-deploy)
+- [Estrutura de Pastas](#-estrutura-de-pastas)
+- [Demonstração](#-demonstração)
+  - [Aplicação Web](#-aplicação-web)
+  - [Exemplo de saída no Terminal (API)](#-exemplo-de-saída-no-terminal-api)
+- [Testes](#-testes)
+- [Documentações utilizadas](#-documentações-utilizadas)
+- [Autores](#-autores)
+- [Contribuição](#-contribuição)
+- [Licença](#-licença)
 
 ---
 
 ## 🔗 Links Úteis
-
-- [Spring Boot](https://spring.io/projects/spring-boot)
-- [Spring Data MongoDB](https://spring.io/projects/spring-data-mongodb)
-- [MongoDB Atlas](https://www.mongodb.com/atlas)
-- [React](https://react.dev/)
-- [Vite](https://vite.dev/)
-- [Template de README do professor](https://github.com/joaopauloaramuni/desenvolvimento-e-integracao-de-aplicacoes-web/blob/main/TEMPLATES/template_README.md)
+* 🌐 **Demo Online:** ainda não publicada (execução local, veja [Como Executar](#-como-executar-a-aplicação)).
+* 📖 **Documentação:**
+  * [Histórias de Usuário](#-histórias-de-usuário)
+  * [Diagramas UML (PlantUML)](docs/diagramas)
+  * [Diagramas em Mermaid (renderizam no GitHub)](docs/diagramas/diagramas.mermaid.md)
+  * [Endpoints da API](#-endpoints-da-api)
+* 📄 **Template de README do professor:** [template_README.md](https://github.com/joaopauloaramuni/desenvolvimento-e-integracao-de-aplicacoes-web/blob/main/TEMPLATES/template_README.md)
 
 ---
 
 ## 📝 Sobre o Projeto
 
-**Contexto acadêmico.** Este projeto é o trabalho prático **LAB03** da disciplina DIAW (Engenharia de Software — PUC Minas), que exercita o desenvolvimento e a integração de uma aplicação web full stack com autenticação, regras de negócio e persistência em banco de dados na nuvem.
+**Por que existe:** a cada semestre a universidade precisa organizar a oferta de disciplinas e processar as matrículas dos alunos, respeitando limites, prazos e a cobrança das disciplinas cursadas.
 
-**Problema.** A cada semestre, uma instituição precisa organizar a oferta de disciplinas e processar as matrículas dos alunos, respeitando limites (quantidade de disciplinas por aluno, capacidade das turmas), prazos (período de matrícula) e integrações (cobrança das disciplinas cursadas). Fazer isso manualmente é trabalhoso e sujeito a erros.
+**Problema que resolve:** feito à mão, esse processo é trabalhoso e sujeito a erros (turmas acima da capacidade, alunos com disciplinas demais, matrículas fora do prazo, cobranças esquecidas). O sistema centraliza tudo e aplica as regras automaticamente.
 
-**Solução.** Um sistema web com três perfis de acesso (Secretaria, Aluno e Professor), no qual:
+**Contexto:** projeto acadêmico do LAB03 (DIAW – PUC Minas), seguindo a especificação do professor. O sistema é dividido em dois subsistemas:
+1. **Gestão de matrículas, períodos e cobranças** → back-end Spring Boot.
+2. **Construção dinâmica das páginas web** → front-end React + Vite.
 
-- A **secretaria** mantém o cadastro (cursos, disciplinas, professores e alunos), gera o currículo do semestre e controla os períodos de matrícula, encerrando-os quando necessário.
-- O **aluno** escolhe suas disciplinas (até 4 obrigatórias e 2 optativas), respeitando vagas e prazos, e confirma a matrícula — o que dispara a cobrança do semestre.
-- O **professor** consulta os alunos matriculados em cada disciplina que leciona.
+**Regras principais do domínio:**
+- O sistema só pode ser usado após **login** (alunos, professores e secretaria), com senha validada.
+- A **secretaria** gera o currículo de cada semestre e mantém disciplinas, professores, alunos e cursos.
+- Cada **curso** tem nome, número de créditos e é composto por várias disciplinas.
+- O **aluno** pode se matricular em no máximo **4 obrigatórias** (1ª opção) e **2 optativas** (alternativas) por semestre.
+- Matrícula e cancelamento só são permitidos dentro de um **período de matrícula aberto**.
+- Cada disciplina aceita no máximo **60 alunos**; ao chegar a 60, fica **LOTADA** e as inscrições são encerradas.
+- Ao **encerrar o período**, a disciplina com **≥ 3 alunos** fica **ATIVA** e a com **< 3** fica **CANCELADA**.
+- Ao **confirmar a matrícula** do semestre, o **sistema de cobranças** é notificado para cobrar o aluno.
+- O **professor** vê os alunos matriculados em cada disciplina que leciona.
+- Um aluno **não pode se matricular duas vezes** na mesma disciplina no mesmo semestre.
+- As senhas ficam com **hash BCrypt**, nunca em texto puro.
 
-Todas as regras de negócio são validadas no **back-end** (camada de serviço), e o sistema integra-se a um **sistema de cobranças** (simulado) que registra as cobranças geradas.
+Ciclo de vida da disciplina:
+
+```
+ABERTA ──60 alunos──▶ LOTADA
+   │                    │
+   └────────┬───────────┘
+            │ encerrar período
+            ├── ≥ 3 alunos ──▶ ATIVA
+            └── < 3 alunos ──▶ CANCELADA
+```
+
+Ciclo de vida da matrícula:
+
+```
+(período aberto) ──matricular──▶ ATIVA ──cancelar (período aberto)──▶ CANCELADA
+                                   │
+                                   └──confirmar semestre──▶ cobrança gerada no Sistema de Cobranças
+```
 
 ---
 
-## ▪ Histórias de Usuário
+## ✨ Funcionalidades Principais
 
-### Autenticação (todos os perfis)
+- 🔐 **Autenticação:** login com usuário e senha (hash BCrypt), token **JWT** e rotas protegidas por perfil no back-end e no front-end.
+- 🧑‍💼 **Secretaria:** painel de indicadores (alunos, disciplinas, matrículas, disciplinas lotadas); CRUD de cursos, disciplinas, professores e alunos; geração do currículo do semestre.
+- 🗓️ **Períodos de matrícula:** abrir, editar e **encerrar** períodos; ao encerrar, as disciplinas são ativadas ou canceladas automaticamente.
+- 🎓 **Matrícula (aluno):** disciplinas em cards com **barra de vagas (x/60)**; seleção de até 4 obrigatórias e 2 optativas; resumo da matrícula; cancelamento durante o período.
+- 💳 **Cobrança:** ao confirmar a matrícula, o sistema de cobranças (simulado) registra aluno, semestre, disciplinas, valor total e data; o aluno vê em **Minhas cobranças** e a secretaria vê todas.
+- 👨‍🏫 **Professor:** lista das disciplinas que leciona e tabela com os alunos matriculados em cada uma.
+- ⚠️ **Erros padronizados:** respostas JSON `{ "mensagem": "..." }` com o status HTTP adequado, exibidas como alertas no front-end.
+- 🌱 **Seed automático:** na primeira execução, cria usuários de teste, um curso, 8 disciplinas e um período aberto.
+
+| Requisito do enunciado | Onde está implementado |
+| :--- | :--- |
+| Login obrigatório para todos os usuários | `AuthController`, `AuthService`, `JwtService`, `JwtAuthenticationFilter`, `SecurityConfig`, tela `Login` |
+| Secretaria gera o currículo do semestre | `CurriculoService`, `POST /api/secretaria/curriculos` |
+| Secretaria mantém disciplinas, professores, alunos e cursos | `SecretariaController`, `DisciplinaService`, `ProfessorService`, `AlunoCrudService`, `CursoService` |
+| Curso com nome, créditos e várias disciplinas | `Curso`, `Disciplina` |
+| 4 obrigatórias + 2 optativas por aluno | `MatriculaService`, `Aluno.matricular()`, `TipoMatricula` |
+| Períodos de matrícula (matricular e cancelar) | `PeriodoMatricula`, `PeriodoMatriculaService`, `MatriculaService` |
+| Máximo de 60 alunos por disciplina | `Disciplina.verificarVagas()`, `StatusDisciplina.LOTADA` |
+| Disciplina ativa com ≥ 3 alunos, senão cancelada | `PeriodoMatriculaService` (encerrar), `Disciplina.ativarOuCancelar()` |
+| Notificação ao sistema de cobranças | `SistemaCobranca` (interface), `SistemaCobrancaImpl`, `Cobranca` |
+| Professor consulta alunos por disciplina | `ProfessorController`, `GET /api/professor/disciplinas/{id}/alunos` |
+| Senhas validadas no login | `BCryptPasswordEncoder` em `SecurityConfig`, `AutenticacaoService` |
+
+---
+
+## 📋 Histórias de Usuário
+
+### 🔐 Autenticação (todos os perfis)
 
 **H01 — Login.** Como **usuário** (aluno, professor ou secretaria), quero **entrar com login e senha**, para **acessar as funcionalidades do meu perfil com segurança**.
 - *Critérios:* a senha é validada contra o hash BCrypt; em caso de credenciais inválidas, exibe mensagem de erro clara; em caso de sucesso, recebo um token JWT e sou redirecionado ao painel do meu perfil.
 
-### Aluno
+### 🎓 Aluno
 
 **H02 — Matricular em disciplina.** Como **aluno**, quero **me matricular em disciplinas do semestre**, para **cursá-las**.
 - *Critérios:* posso me matricular em no máximo **4 obrigatórias** e **2 optativas**; ao exceder, recebo erro com mensagem clara; só consigo matricular com o período aberto e se houver vaga.
@@ -103,14 +201,14 @@ Todas as regras de negócio são validadas no **back-end** (camada de serviço),
 **H06 — Ver vagas das disciplinas.** Como **aluno**, quero **ver quantas vagas cada disciplina tem (x/60)**, para **decidir em quais me matricular**.
 - *Critérios:* cada disciplina mostra uma barra de vagas; disciplinas lotadas ou fora do período ficam bloqueadas, com aviso.
 
-### Professor
+### 👨‍🏫 Professor
 
 **H07 — Consultar alunos da disciplina.** Como **professor**, quero **ver os alunos matriculados em cada disciplina que leciono**, para **acompanhar minhas turmas**.
 - *Critérios:* vejo apenas as minhas disciplinas; ao abrir uma, vejo a lista de alunos com tipo de matrícula e data.
 
-### Secretaria
+### 🧑‍💼 Secretaria
 
-**H08 — Manter cadastros (CRUD).** Como **secretaria**, quero **cadastrar, editar e excluir cursos, disciplinas, professores e alunos**, para **manter os dados do semestre.**
+**H08 — Manter cadastros (CRUD).** Como **secretaria**, quero **cadastrar, editar e excluir cursos, disciplinas, professores e alunos**, para **manter os dados do semestre**.
 - *Critérios:* operações de CRUD completas; logins duplicados são rejeitados; senhas são salvas com hash BCrypt.
 
 **H09 — Gerar currículo.** Como **secretaria**, quero **gerar o currículo de um curso para o semestre**, para **organizar as disciplinas ofertadas**.
@@ -125,120 +223,129 @@ Todas as regras de negócio são validadas no **back-end** (camada de serviço),
 **H12 — Acompanhar indicadores e cobranças.** Como **secretaria**, quero **ver indicadores (alunos, disciplinas, matrículas, lotadas) e a lista de cobranças geradas**, para **ter visão geral do semestre**.
 - *Critérios:* painel com os números principais e tela com todas as cobranças.
 
-### Sistema de Cobranças
+### 💳 Sistema de Cobranças
 
 **H13 — Receber notificação de cobrança.** Como **sistema de cobranças**, quero **ser notificado quando um aluno confirma a matrícula**, para **registrar a cobrança das disciplinas do semestre**.
 - *Critérios:* a notificação grava uma cobrança (aluno, semestre, disciplinas, valor, data) no MongoDB, que fica visível nas telas da secretaria e do aluno.
 
 ---
 
-## ▪ Modelos UML
-
-Fontes (PlantUML `.puml`) e imagens exportadas estão em [`docs/diagramas/`](docs/diagramas). Há também uma versão em **Mermaid** que renderiza direto no GitHub em [`docs/diagramas/diagramas.mermaid.md`](docs/diagramas/diagramas.mermaid.md).
-
-### Diagrama de Casos de Uso
-
-![Diagrama de Casos de Uso](docs/diagramas/img/casos-de-uso.png)
-
-### Diagrama de Classes
-
-![Diagrama de Classes](docs/diagramas/img/classes.png)
-
-### Diagrama de Arquitetura / Componentes
-
-![Diagrama de Arquitetura](docs/diagramas/img/arquitetura.png)
-
-### Diagramas de Sequência (login e matrícula)
-
-![Sequência de Login](docs/diagramas/img/sequencia-login.png)
-
-![Sequência de Matrícula](docs/diagramas/img/sequencia-matricula.png)
-
----
-
-## · Funcionalidades Principais
-
-- 🔐 Login com usuário e senha (JWT) para os três perfis.
-- 🧑‍💼 **Secretaria:** painel de indicadores; CRUD de cursos, disciplinas, professores e alunos; períodos de matrícula (abrir/encerrar); geração de currículo; lista de cobranças.
-- 🎓 **Aluno:** disciplinas disponíveis em cards com barra de vagas; seleção de 4 obrigatórias + 2 optativas; resumo da matrícula; cancelamento; confirmação que gera cobrança.
-- 👨‍🏫 **Professor:** lista das disciplinas que leciona e alunos matriculados em cada uma.
-- 🔗 Integração com sistema de cobranças (simulado) persistindo no MongoDB.
-
----
-
 ## 🛠 Tecnologias Utilizadas
 
-**Front-end**
-- React 18 + Vite 6 (JavaScript)
-- React Router (rotas protegidas por perfil)
-- Axios (interceptor de JWT e tratamento de 401)
-- CSS puro (sem Tailwind / bibliotecas de UI)
+As ferramentas, frameworks e bibliotecas abaixo foram utilizados na construção do projeto. Recomenda-se o uso das versões listadas (ou superiores) para garantir a compatibilidade.
 
-**Back-end**
-- Java 25 (JDK 25)
-- Spring Boot 4.0.x (Spring Web MVC)
-- Spring Data MongoDB
-- Spring Security + JWT (stateless) com `jjwt`
-- Bean Validation (`jakarta.validation`)
-- Apache Maven (com Maven Wrapper)
+### 💻 Front-end
 
-**Banco de dados**
-- MongoDB Atlas (nuvem), via Spring Data MongoDB
+* **Framework/Biblioteca:** React 18
+* **Linguagem:** JavaScript (ES2022+) com JSX
+* **Roteamento:** React Router 6 (rotas protegidas por perfil)
+* **Requisições HTTP:** Axios, com interceptor que envia o JWT e trata o `401`
+* **Estilização:** CSS puro (`src/styles/global.css`) com variáveis de cor, espaçamento e componentes (sem Tailwind nem bibliotecas de UI)
+* **Gerenciamento de Estado:** Context API (`AuthContext`) + `useState` + hook `useLista`
+* **Build Tool:** Vite 6
 
-**Autenticação**
-- Login com usuário e senha; senhas com hash **BCrypt**; autorização por perfil via JWT
+### 🖥️ Back-end
 
-**Testes**
-- JUnit 5 + Mockito (regras de negócio)
+* **Linguagem/Runtime:** Java 25 (JDK)
+* **Framework:** Spring Boot 4.0.x (Spring Web MVC, Spring Security, Bean Validation)
+* **Build e dependências:** Apache Maven (com Maven Wrapper)
+* **Banco de Dados:** MongoDB Atlas (nuvem)
+* **Acesso a dados:** Spring Data MongoDB (`MongoRepository`)
+* **Autenticação:** Spring Security + JWT (stateless, com `jjwt`) + BCrypt
+
+### 🧪 Testes
+
+* **Framework:** JUnit 5
+* **Mocks:** Mockito
+
+### ⚙️ Infraestrutura & DevOps
+
+* **Controle de versão:** Git + GitHub
+* **Modelagem:** PlantUML e Mermaid
+* **Monorepo:** `concurrently` para subir back-end e front-end com um comando
 
 ---
 
 ## 🏗 Arquitetura
 
-O back-end segue arquitetura em **camadas**:
+O Sistema de Matrículas é um **monólito em duas aplicações** (back-end e front-end) que se comunicam por **HTTP/JSON (REST)**.
 
+**Back-end — arquitetura em camadas**
+
+| Camada | Pacote | Responsabilidade |
+| :--- | :--- | :--- |
+| **Model** | `model` | Entidades de domínio com métodos de domínio (ex.: `Aluno.matricular()`, `Disciplina.verificarVagas()`, `Disciplina.ativarOuCancelar()`) e enums |
+| **View** | front-end React | Construção dinâmica das páginas web a partir do JSON da API |
+| **Controller** | `controller` | Endpoints REST, recebimento/retorno de DTOs e validação de entrada (`@Valid`) |
+| Service | `service` | **Todas as regras de negócio** (limites, vagas, período, cobrança) e orquestração dos casos de uso |
+| Repository | `repository` | Acesso a dados via Spring Data MongoDB (interfaces `MongoRepository`) sobre o MongoDB Atlas |
+| DTO | `dto` | Objetos de entrada e saída da API (a senha nunca é exposta) |
+| Security | `security` | Emissão e validação do JWT, filtro de autenticação e carregamento do usuário |
+| Config | `config` | Regras de acesso por perfil, CORS, BCrypt e seed inicial (`DataSeeder`) |
+| Exception | `exception` | Exceções de negócio e handler global (`TratadorDeErros`) |
+
+**Padrões adotados:** Repository, Service Layer, DTO, Strategy/Interface (`SistemaCobranca` + `SistemaCobrancaImpl`, o que permite trocar a implementação da cobrança) e tratamento centralizado de exceções.
+
+**Fluxo de uma requisição:**
 ```
-controller  ->  service  ->  repository  ->  MongoDB Atlas
-   (REST)       (regras)     (Spring Data)
+React (pages) → services/api.js (Axios) → [HTTP + Bearer JWT]
+  → JwtAuthenticationFilter → Controller → Service → Model / Repository (Spring Data MongoDB)
+  → MongoDB Atlas → DTO de resposta → JSON → React atualiza a tela
 ```
 
-- **controller** — expõe os endpoints REST, recebe/retorna DTOs e aplica validação.
-- **service** — concentra **todas as regras de negócio** (limites, vagas, período, cobrança).
-- **repository** — `MongoRepository` do Spring Data MongoDB.
-- **model** — entidades de domínio (com métodos de domínio) e enums.
-- **dto** — objetos de transporte (entrada/saída), para não expor as entidades nem a senha.
-- **security** — Spring Security + filtro JWT, `UserDetailsService` e autorização por perfil.
-- **config** — segurança, CORS e seed inicial (`DataSeeder`).
-- **exception** — exceções de negócio + `@RestControllerAdvice` com resposta JSON `{ "mensagem": "..." }`.
+**Fluxo da matrícula e da cobrança:** o aluno chama `POST /api/aluno/matriculas`; o `MatriculaService` valida período, duplicidade, vagas e limites, grava a matrícula e atualiza a disciplina. Ao confirmar o semestre (`POST /api/aluno/matriculas/confirmar`), o service chama `SistemaCobranca.notificar(...)`, que grava a cobrança no MongoDB.
 
-**Padrões utilizados**
-- **Repository** — abstração do acesso a dados (Spring Data MongoDB).
-- **Service Layer** — regras de negócio isoladas dos controllers.
-- **DTO** — desacopla a API do modelo persistido e protege dados sensíveis.
-- **Strategy/Interface** — `SistemaCobranca` (interface) + `SistemaCobrancaImpl`, permitindo trocar a implementação da cobrança.
+**Decisões e trade-offs:**
+- **MongoDB Atlas + Spring Data MongoDB:** os repositórios são interfaces `MongoRepository`; não há schema para migrar, e as coleções são criadas na primeira gravação.
+- **Herança `Usuario` → `Aluno` / `Professor` / `Secretaria`:** um único login para todos os perfis. Os três tipos ficam na mesma coleção `usuarios`, e o Spring Data grava um campo `_class` para distinguir o tipo.
+- **Relacionamentos:** `@DBRef` em relações "ricas" (`Disciplina.professor`, `Disciplina.curso`, `Aluno.curso`); a `Matricula` guarda ids e campos denormalizados (nome, código, valor) para consultas e exibição simples.
+- **Contador `totalMatriculados` na `Disciplina`:** avalia a lotação (60) e o mínimo (3) sem precisar contar as matrículas a cada consulta.
+- **JWT stateless** em vez de sessão no servidor: não guarda estado no back-end; em troca, o logout é feito descartando o token no front-end.
 
-**Fluxo de dados (matrícula + cobrança).** O aluno chama `POST /api/aluno/matriculas`; o `MatriculaService` valida período, duplicidade, vagas e limites, grava a matrícula e atualiza a disciplina. Ao confirmar o semestre (`POST /api/aluno/matriculas/confirmar`), o service chama `SistemaCobranca.notificar(...)`, que grava a cobrança no MongoDB.
+### Diagramas
 
-**Decisões.**
-- Os usuários (`Aluno`, `Professor`, `Secretaria`) herdam de `Usuario` e são persistidos na mesma coleção `usuarios` (o Spring Data grava um campo `_class` para distinguir o tipo).
-- Relacionamentos "ricos" usam `@DBRef` (ex.: `Disciplina.professor`, `Disciplina.curso`, `Aluno.curso`); já `Matricula` guarda ids + campos denormalizados (nome, código, valor) para consultas e exibição simples.
-- A `Matricula` mantém um contador `totalMatriculados` na `Disciplina` para avaliar lotação (60) e o mínimo (3) com eficiência.
+Os diagramas foram modelados em PlantUML (pasta [`docs/diagramas`](docs/diagramas)) e exportados como PNG/SVG em [`docs/diagramas/img`](docs/diagramas/img) para visualização direta no GitHub. Há também uma versão em **Mermaid** em [`diagramas.mermaid.md`](docs/diagramas/diagramas.mermaid.md).
 
----
+#### Diagrama de Casos de Uso
 
-## 📏 Regras de Negócio
+<div align="center">
+  <img src="docs/diagramas/img/casos-de-uso.png" alt="Diagrama de Casos de Uso" width="720px"/>
+</div>
 
-1. A secretaria gera o currículo de cada semestre e mantém (CRUD) disciplinas, professores, alunos e cursos.
-2. Cada curso tem nome, número de créditos e é composto por várias disciplinas.
-3. O aluno pode se matricular em no máximo **4 obrigatórias** (1ª opção) e **2 optativas** por semestre; exceder retorna erro com mensagem clara.
-4. Existem períodos de matrícula (data início/fim, por semestre); matrícula e cancelamento só são permitidos dentro de um período **aberto**.
-5. Durante o período, o aluno pode se matricular e cancelar matrículas feitas antes.
-6. Cada disciplina aceita no máximo **60 alunos**; ao chegar a 60, fica **LOTADA** e as inscrições são encerradas automaticamente.
-7. Ao encerrar o período (ação da secretaria), a disciplina com **≥ 3 alunos** fica **ATIVA** e a com **< 3** fica **CANCELADA**.
-8. Ao confirmar a matrícula do semestre, o sistema notifica o **sistema de cobranças**, que registra uma cobrança (aluno, semestre, disciplinas, valor, data) no MongoDB.
-9. O professor acessa o sistema para ver os alunos matriculados em cada disciplina que leciona.
-10. Todo usuário tem senha validada no login; as senhas ficam com **hash BCrypt**, nunca em texto puro.
-11. Um aluno não pode se matricular duas vezes na mesma disciplina no mesmo semestre.
+#### Diagrama de Classes (Modelo)
+
+<div align="center">
+  <img src="docs/diagramas/img/classes.png" alt="Diagrama de Classes" width="820px"/>
+</div>
+
+#### Diagrama de Arquitetura / Componentes
+
+<div align="center">
+  <img src="docs/diagramas/img/arquitetura.png" alt="Diagrama de Arquitetura" width="720px"/>
+</div>
+
+#### Diagramas de Sequência (login e matrícula)
+
+| 🔐 Login | 🎓 Matrícula |
+| :---: | :---: |
+| <img src="docs/diagramas/img/sequencia-login.png" alt="Diagrama de Sequência do Login" width="420px"/> | <img src="docs/diagramas/img/sequencia-matricula.png" alt="Diagrama de Sequência da Matrícula" width="420px"/> |
+
+> [!NOTE]
+> Para reexportar as imagens após editar os `.puml`, rode na pasta `docs/diagramas`:
+> `java -jar plantuml.jar -tpng -o img *.puml` (baixe o `plantuml.jar` do [site oficial](https://plantuml.com/download); o jar não é versionado).
+
+#### Histórico das versões dos modelos
+
+Conforme o projeto evolui, os modelos são revisados. As versões anteriores ficam em [`docs/diagramas/versoes`](docs/diagramas/versoes) para registrar as mudanças:
+
+| Modelo | Versão inicial (v1) | Versão atual | O que mudou |
+| :--- | :--- | :--- | :--- |
+| Casos de Uso | — | [`casos-de-uso.puml`](docs/diagramas/casos-de-uso.puml) · [PNG](docs/diagramas/img/casos-de-uso.png) | Versão inicial. |
+| Classes | — | [`classes.puml`](docs/diagramas/classes.puml) · [PNG](docs/diagramas/img/classes.png) | Versão inicial. |
+| Arquitetura | — | [`arquitetura.puml`](docs/diagramas/arquitetura.puml) · [PNG](docs/diagramas/img/arquitetura.png) | Versão inicial. |
+
+> [!TIP]
+> 💡 Ao corrigir um diagrama com o feedback da aula, copie a versão antiga para `docs/diagramas/versoes/` (ex.: `classes-v1.puml`) e descreva a mudança nesta tabela.
 
 ---
 
@@ -246,31 +353,26 @@ controller  ->  service  ->  repository  ->  MongoDB Atlas
 
 ### Pré-requisitos
 
-- **JDK 25** instalado (`java -version` deve mostrar 25).
-- **Node.js LTS** (18+; testado com Node 24) e **npm**.
-- **Maven Wrapper** já incluído (`mvnw` / `mvnw.cmd`) — não precisa instalar o Maven.
-- Conta no **MongoDB Atlas** com um cluster criado.
-
-### Clonar e preparar
-
-```bash
-git clone <url-do-repositorio>
-cd sistema-de-matriculas
-
-# instala dependências do frontend (e a do monorepo para o "npm run all")
-npm run setup
-```
+* **Java JDK:** versão **25** (`java -version` deve mostrar 25)
+* **Apache Maven:** não precisa instalar, o projeto inclui o **Maven Wrapper** (`mvnw` / `mvnw.cmd`)
+* **Node.js:** versão LTS (**v18** ou superior), para o front-end React
+* **Gerenciador de Pacotes:** npm
+* **Conta no MongoDB Atlas:** um cluster criado (o plano gratuito M0 serve)
 
 ---
 
-## 🔑 Variáveis de Ambiente
+### 🔑 Variáveis de Ambiente
 
-### Back-end (`backend/`)
+Configure as variáveis de ambiente de cada parte da aplicação.
 
-| Variável      | Descrição                                            | Exemplo                                                                             |
-| ------------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| `MONGODB_URI` | String de conexão do MongoDB Atlas                   | `mongodb+srv://arthurmbaam_db_user:<db_password>@arthurmoraes.txvukfs.mongodb.net/` |
-| `JWT_SECRET`  | Chave secreta para assinar os tokens JWT (longa)     | `troque_por_uma_chave_longa_e_segura`                                               |
+#### 1 Back-end (Spring Boot)
+
+As credenciais **não ficam** em `application.properties` (versionado). Ele lê os valores das variáveis de ambiente abaixo. Há modelos em [`backend/.env.example`](backend/.env.example) e [`application.properties.example`](backend/src/main/resources/application.properties.example).
+
+| Variável | Descrição | Exemplo |
+| :--- | :--- | :--- |
+| `MONGODB_URI` | String de conexão do MongoDB Atlas | `mongodb+srv://arthurmbaam_db_user:<db_password>@arthurmoraes.txvukfs.mongodb.net/` |
+| `JWT_SECRET` | Chave secreta para assinar os tokens JWT (longa e aleatória) | `troque_por_uma_chave_longa_e_segura` |
 
 String de conexão a usar no back-end:
 
@@ -278,145 +380,181 @@ String de conexão a usar no back-end:
 MONGODB_URI=mongodb+srv://arthurmbaam_db_user:<db_password>@arthurmoraes.txvukfs.mongodb.net/
 ```
 
-> ⚠️ **Substitua `<db_password>` pela senha do usuário do banco (sem os sinais `< >`). Não faça commit da senha.**
+> [!IMPORTANT]
+> Substitua `<db_password>` pela senha do usuário do banco (sem os sinais `< >`). **Não faça commit da senha.** Se a senha tiver `@`, `#`, `/` ou `:`, codifique esses caracteres (ex.: `@` vira `%40`).
 
-Modelo pronto em [`backend/.env.example`](backend/.env.example) e [`backend/src/main/resources/application.properties.example`](backend/src/main/resources/application.properties.example).
+Para gerar um `JWT_SECRET` aleatório:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(64).toString('base64'))"
+```
 
 **Como definir as variáveis:**
+
+**Windows (CMD):**
+```cmd
+set MONGODB_URI=mongodb+srv://arthurmbaam_db_user:SUA_SENHA@arthurmoraes.txvukfs.mongodb.net/
+set JWT_SECRET=sua_chave_gerada
+```
 
 **Windows (PowerShell):**
 ```powershell
 $env:MONGODB_URI = "mongodb+srv://arthurmbaam_db_user:SUA_SENHA@arthurmoraes.txvukfs.mongodb.net/"
-$env:JWT_SECRET  = "troque_por_uma_chave_longa_e_segura"
+$env:JWT_SECRET  = "sua_chave_gerada"
 ```
 
 **Linux / macOS (bash/zsh):**
 ```bash
 export MONGODB_URI="mongodb+srv://arthurmbaam_db_user:SUA_SENHA@arthurmoraes.txvukfs.mongodb.net/"
-export JWT_SECRET="troque_por_uma_chave_longa_e_segura"
+export JWT_SECRET="sua_chave_gerada"
 ```
 
-**IntelliJ IDEA:** Run → Edit Configurations → (classe `SistemaMatriculasApplication`) → *Environment variables* → adicione `MONGODB_URI` e `JWT_SECRET`.
+**IntelliJ IDEA:** *Run → Edit Configurations →* `SistemaMatriculasApplication` *→ Environment variables* → adicione `MONGODB_URI` e `JWT_SECRET`.
 
-**VS Code:** crie um `.env` (não versionado) ou defina as variáveis no terminal antes de `./mvnw spring-boot:run`; para debug, use `env` no `launch.json`.
+> [!NOTE]
+> No CMD e no PowerShell, as variáveis valem só para a janela em que foram definidas. Defina-as na mesma janela em que vai rodar o back-end.
 
-### Front-end (`frontend/`)
+#### 2 Front-end (React, Vite)
 
-| Variável       | Descrição                | Exemplo                       |
-| -------------- | ------------------------ | ----------------------------- |
-| `VITE_API_URL` | URL base da API REST     | `http://localhost:8080/api`   |
+Crie o arquivo `frontend/.env` a partir de `frontend/.env.example` (opcional, pois o valor padrão já aponta para o back-end local). Em projetos **Vite**, as variáveis precisam do prefixo `VITE_` para ficarem disponíveis no código do cliente.
 
-Modelo em [`frontend/.env.example`](frontend/.env.example). O valor padrão já é `http://localhost:8080/api`.
+| Variável | Descrição | Exemplo |
+| :--- | :--- | :--- |
+| `VITE_API_URL` | URL base da API Spring Boot | `http://localhost:8080/api` |
 
 ---
 
-## 🍃 Configuração do MongoDB Atlas
+### 📦 Instalação de Dependências
+
+1. **Clone o repositório:**
+
+```bash
+git clone https://github.com/ArthurMoraesBraga/DevLabs.git
+cd DevLabs/Full_stack/sistema-de-matriculas
+```
+
+2. **Instale tudo de uma vez (opcional):** instala o `concurrently` da raiz e as dependências do front-end.
+
+```bash
+npm run setup
+```
+
+#### Front-end (React)
+
+```bash
+cd frontend
+npm install
+cd ..
+```
+
+#### Back-end (Spring Boot)
+
+```bash
+cd backend
+./mvnw clean install        # Windows: mvnw.cmd clean install
+cd ..
+```
+
+---
+
+### 🍃 Inicialização do Banco de Dados (MongoDB Atlas)
+
+A persistência usa **MongoDB Atlas** com **Spring Data MongoDB**. Não há schema nem migrações: as coleções são criadas na primeira gravação, e o `DataSeeder` popula os dados de demonstração **apenas se o banco estiver vazio**. O banco usado é `sistema_matriculas`.
+
+**Configure o Atlas:**
 
 1. Crie uma conta e um **cluster** gratuito em [mongodb.com/atlas](https://www.mongodb.com/atlas).
 2. Em **Database Access**, crie um **usuário do banco** com senha (ex.: `arthurmbaam_db_user`). Guarde a senha.
-3. Em **Network Access**, libere o seu IP (ou `0.0.0.0/0` para testes) para permitir a conexão.
-4. Em **Clusters → Connect → Drivers**, copie a **connection string** (formato `mongodb+srv://...`).
-5. Defina a variável `MONGODB_URI` com essa string, substituindo `<db_password>` pela senha real.
-6. Não é preciso criar coleções manualmente: o **seed** cria os dados iniciais automaticamente na primeira execução, se o banco estiver vazio. O nome do banco usado é `sistema_matriculas`.
+3. Em **Network Access**, libere o seu IP (*Add Current IP Address*) ou `0.0.0.0/0` apenas para testes.
+4. Em **Clusters → Connect → Drivers**, copie a **connection string** (`mongodb+srv://...`).
+5. Defina a variável `MONGODB_URI` com essa string, trocando `<db_password>` pela senha real.
 
-> O back-end lê a URI de `spring.data.mongodb.uri=${MONGODB_URI}` e o banco de `spring.data.mongodb.database=sistema_matriculas`.
+> [!IMPORTANT]
+> Se aparecer **timeout** ao conectar, o seu IP não está liberado em *Network Access*. Se aparecer **authentication failed**, confira o usuário e a senha do banco (não é o login do site do Atlas).
 
 ---
 
-## ⚡ Como Executar
+### ⚡ Como Executar a Aplicação
 
-Defina as variáveis de ambiente do back-end (seção acima) e então:
+Execute a aplicação em modo de desenvolvimento em **dois terminais separados**. Defina as [variáveis de ambiente](#1-back-end-spring-boot) no terminal do back-end antes de iniciá-lo.
 
-**Terminal 1 — back-end:**
+#### Terminal 1: Back-end (Spring Boot)
+
 ```bash
 cd backend
 ./mvnw spring-boot:run        # Windows: mvnw.cmd spring-boot:run
 ```
-API em **http://localhost:8080**.
+🚀 *O back-end estará disponível em **http://localhost:8080**.*
 
-**Terminal 2 — front-end:**
+#### Terminal 2: Front-end (React, Vite)
+
 ```bash
 cd frontend
-npm install
 npm run dev
 ```
-App em **http://localhost:5173**.
+🎨 *O front-end estará disponível em **http://localhost:5173**.*
 
-### Rodar tudo junto (um comando)
+#### ⚡ Rodar tudo com um comando
 
 Na raiz do projeto, depois de `npm run setup`:
 
 ```bash
-npm run all
+npm run all          # Windows
+npm run all:unix     # Linux/macOS
 ```
-Sobe o back-end e o front-end ao mesmo tempo (via `concurrently`). Em Linux/macOS use `npm run all:unix`.
 
-> Mesmo com `npm run all`, as variáveis `MONGODB_URI` e `JWT_SECRET` precisam estar definidas no ambiente onde o back-end sobe.
+Sobe o back-end e o front-end ao mesmo tempo (via `concurrently`). As variáveis `MONGODB_URI` e `JWT_SECRET` precisam estar definidas no mesmo terminal.
+
+#### 👤 Usuários de demonstração
+
+Criados pelo seed na primeira execução.
+
+| Perfil | Usuário | Senha |
+| :--- | :--- | :--- |
+| Secretaria | `secretaria` | `123456` |
+| Professor | `professor1` | `123456` |
+| Professor | `professor2` | `123456` |
+| Aluno | `aluno1` | `123456` |
+| Aluno | `aluno2` | `123456` |
+| Aluno | `aluno3` | `123456` |
+| Aluno | `aluno4` | `123456` |
+
+O seed também cria **1 curso**, **8 disciplinas** (6 obrigatórias + 2 optativas) e **1 período de matrícula aberto** para o semestre `2026/2`.
+
+**Roteiro de teste:**
+1. Entre como `aluno1`, matricule-se em 4 obrigatórias e 2 optativas. Tente uma 5ª obrigatória e veja o erro.
+2. Confirme a matrícula e abra **Minhas cobranças** para ver a cobrança gerada.
+3. Repita com `aluno2` e `aluno3` em algumas das mesmas disciplinas.
+4. Entre como `professor1` e veja os alunos matriculados nas suas disciplinas.
+5. Entre como `secretaria`, confira o painel e as cobranças e **encerre o período**: disciplinas com 3 ou mais alunos ficam **ATIVAS** e as demais, **CANCELADAS**.
+6. Volte como aluno e veja que matricular e cancelar ficaram bloqueados.
 
 ---
 
-## 👤 Usuários de Teste
+## 🚀 Deploy
 
-Criados pelo seed na primeira execução (senha padrão: `123456`).
+1. **Build do projeto:**
 
-| Login         | Senha    | Perfil      |
-| ------------- | -------- | ----------- |
-| `secretaria`  | `123456` | SECRETARIA  |
-| `professor1`  | `123456` | PROFESSOR   |
-| `professor2`  | `123456` | PROFESSOR   |
-| `aluno1`      | `123456` | ALUNO       |
-| `aluno2`      | `123456` | ALUNO       |
-| `aluno3`      | `123456` | ALUNO       |
-| `aluno4`      | `123456` | ALUNO       |
+```bash
+# Front-end: gera a pasta frontend/dist
+cd frontend
+npm run build
 
-O seed também cria 1 curso, 8 disciplinas (6 obrigatórias + 2 optativas) e 1 período de matrícula aberto.
+# Back-end: gera o .jar em backend/target
+cd ../backend
+./mvnw clean package
+```
 
----
+2. **Configuração do ambiente de produção:** defina as variáveis de ambiente no seu provedor (Railway, Render, Vercel etc.). Configure `MONGODB_URI` e `JWT_SECRET` para o back-end e a **URL da API** (`VITE_API_URL`) para o front-end. No Atlas, libere em *Network Access* o IP do servidor.
 
-## 🌐 Endpoints da API
+3. **Execução em produção:**
 
-Base: `http://localhost:8080/api`
+```bash
+java -jar backend/target/*.jar
+npx serve -s frontend/dist
+```
 
-### Autenticação
-
-| Método | Rota          | Perfil  | Descrição                                        |
-| ------ | ------------- | ------- | ------------------------------------------------ |
-| POST   | `/auth/login` | público | Autentica e retorna `{ token, nome, perfil }`    |
-
-### Aluno (`ALUNO`)
-
-| Método | Rota                                  | Descrição                                       |
-| ------ | ------------------------------------- | ----------------------------------------------- |
-| GET    | `/aluno/disciplinas?semestre=`        | Disciplinas disponíveis no semestre             |
-| GET    | `/aluno/matriculas?semestre=`         | Minhas matrículas no semestre                   |
-| POST   | `/aluno/matriculas`                   | Matricular em uma disciplina                    |
-| DELETE | `/aluno/matriculas/{id}`              | Cancelar uma matrícula                          |
-| POST   | `/aluno/matriculas/confirmar?semestre=` | Confirmar matrícula e gerar cobrança          |
-| GET    | `/aluno/cobrancas`                    | Minhas cobranças                                |
-
-### Professor (`PROFESSOR`)
-
-| Método | Rota                                          | Descrição                                |
-| ------ | --------------------------------------------- | ---------------------------------------- |
-| GET    | `/professor/disciplinas`                      | Disciplinas que leciono                  |
-| GET    | `/professor/disciplinas/{id}/alunos`          | Alunos matriculados na disciplina        |
-
-### Secretaria (`SECRETARIA`)
-
-| Método | Rota                                        | Descrição                                   |
-| ------ | ------------------------------------------- | ------------------------------------------- |
-| GET    | `/secretaria/dashboard`                     | Indicadores do painel                       |
-| GET/POST/PUT/DELETE | `/secretaria/cursos[/{id}]`    | CRUD de cursos                              |
-| GET/POST/PUT/DELETE | `/secretaria/disciplinas[/{id}]` | CRUD de disciplinas                       |
-| GET/POST/PUT/DELETE | `/secretaria/professores[/{id}]` | CRUD de professores                       |
-| GET/POST/PUT/DELETE | `/secretaria/alunos[/{id}]`    | CRUD de alunos                              |
-| GET/POST/PUT/DELETE | `/secretaria/periodos[/{id}]`  | CRUD de períodos de matrícula               |
-| POST   | `/secretaria/periodos/{id}/encerrar`        | Encerrar período (ativa/cancela disciplinas)|
-| GET/POST | `/secretaria/curriculos`                  | Listar / gerar currículo                    |
-| GET    | `/secretaria/curriculos/{semestre}/{cursoId}` | Consultar currículo                     |
-| GET    | `/secretaria/cobrancas`                     | Listar cobranças geradas                    |
-
-Erros seguem o formato JSON `{ "mensagem": "..." }` com o status HTTP adequado.
+> 🔑 Em produção, configure `VITE_API_URL` com a URL pública da API e libere no CORS do back-end a URL pública do front-end.
 
 ---
 
@@ -424,59 +562,171 @@ Erros seguem o formato JSON `{ "mensagem": "..." }` com o status HTTP adequado.
 
 ```
 sistema-de-matriculas/
-├── backend/                      # Spring Boot + Maven
-│   ├── mvnw / mvnw.cmd           # Maven Wrapper
-│   ├── pom.xml
-│   ├── .env.example              # modelo das variáveis de ambiente
+├── .gitignore                   # 🧹 Ignora target, node_modules, .env etc.
+├── LICENSE                      # ⚖️ Licença MIT.
+├── README.md                    # 📘 Documentação principal.
+├── package.json                 # 📦 Scripts do monorepo (npm run setup / all).
+│
+├── backend/                     # 📁 Aplicação Spring Boot (camadas)
+│   ├── mvnw / mvnw.cmd          # 🛠️ Maven Wrapper.
+│   ├── pom.xml                  # 🛠️ Build e dependências (Maven).
+│   ├── .env.example             # 🧩 Modelo das variáveis de ambiente.
 │   └── src/
 │       ├── main/java/br/pucminas/matriculas/
-│       │   ├── config/           # SecurityConfig, DataSeeder (seed)
-│       │   ├── controller/       # AuthController, Aluno/Professor/SecretariaController
-│       │   ├── dto/              # DTOs de entrada/saída
-│       │   ├── exception/        # exceções + @RestControllerAdvice
-│       │   ├── model/            # Usuario, Aluno, Professor, Secretaria, Curso,
-│       │   │   └── enums/        #   Disciplina, Matricula, Periodo, Curriculo, Cobranca + enums
-│       │   ├── repository/       # MongoRepository
-│       │   ├── security/         # JWT, filtro, UserDetails
-│       │   └── service/          # regras de negócio + SistemaCobranca
+│       │   ├── SistemaMatriculasApplication.java  # ▶️ Classe principal.
+│       │   ├── config/          # 🔧 SecurityConfig (acesso, CORS, BCrypt) e DataSeeder.
+│       │   ├── controller/      # 🎮 Endpoints REST (Auth, Aluno, Professor, Secretaria).
+│       │   ├── dto/             # ✉️ Requests e responses da API.
+│       │   ├── exception/       # 💥 Exceções de negócio e TratadorDeErros.
+│       │   ├── model/           # 🧬 Usuario, Aluno, Professor, Secretaria, Curso, Disciplina,
+│       │   │   └── enums/       #    Matricula, PeriodoMatricula, Curriculo, Cobranca + enums.
+│       │   ├── repository/      # 🗄️ Repositórios Spring Data MongoDB (MongoRepository).
+│       │   ├── security/        # 🛡️ JwtService, JwtAuthenticationFilter e usuário autenticado.
+│       │   └── service/         # ⚙️ Regras de negócio + SistemaCobranca.
 │       ├── main/resources/
-│       │   ├── application.properties
-│       │   └── application.properties.example
-│       └── test/java/...         # testes JUnit 5 + Mockito
-├── frontend/                     # React + Vite
-│   ├── .env.example
+│       │   ├── application.properties          # ⚙️ Configuração (sem segredos; usa env vars).
+│       │   └── application.properties.example  # 🧩 Modelo de configuração.
+│       └── test/java/...        # 🧪 Testes JUnit 5 + Mockito.
+│
+├── frontend/                    # 📁 Aplicação React + Vite
+│   ├── .env.example             # 🧩 Variáveis de ambiente do front-end.
+│   ├── index.html
+│   ├── package.json             # 📦 Dependências e scripts.
+│   ├── vite.config.js
 │   └── src/
-│       ├── components/           # Layout, RotaProtegida, Modal, Alerta, Badge...
-│       ├── context/              # AuthContext
-│       ├── hooks/                # useLista
-│       ├── pages/                # Login + secretaria/ + aluno/ + professor/
-│       ├── services/             # api.js (Axios + interceptor JWT)
-│       ├── styles/               # global.css
-│       ├── App.jsx               # rotas
-│       └── main.jsx
-├── docs/
-│   └── diagramas/                # .puml + Mermaid + img/ (PNG/SVG) + versoes/
-├── package.json                  # scripts do monorepo (npm run all)
-├── .gitignore
-└── README.md
+│       ├── components/          # 🧱 Layout, RotaProtegida, Modal, Alerta, Badge, Loading, EstadoVazio.
+│       ├── context/             # 🔐 AuthContext (sessão e perfil).
+│       ├── hooks/               # 🪝 useLista.
+│       ├── pages/               # 📄 Login + secretaria/ + aluno/ + professor/.
+│       ├── services/            # 🔌 api.js (Axios + interceptor JWT).
+│       ├── styles/              # 🎨 global.css.
+│       ├── utils/               # 🛠️ Funções auxiliares.
+│       ├── App.jsx              # 🧭 Rotas.
+│       └── main.jsx             # ▶️ Ponto de entrada.
+│
+└── docs/                        # 📚 Documentação
+    └── diagramas/               # 📐 Casos de uso, classes, arquitetura e sequência
+        ├── *.puml               #    (PlantUML), diagramas.mermaid.md,
+        ├── img/                 #    imagens exportadas (PNG/SVG)
+        └── versoes/             #    e versões anteriores dos modelos.
 ```
 
 ---
 
 ## 🎥 Demonstração
 
-> Adicione aqui os prints de cada tela.
+### 🌐 Aplicação Web
 
-| Tela                         | Print |
-| ---------------------------- | ----- |
-| Login                        | _(adicionar)_ |
-| Painel da Secretaria         | _(adicionar)_ |
-| CRUD de Disciplinas          | _(adicionar)_ |
-| Períodos de Matrícula        | _(adicionar)_ |
-| Cobranças                    | _(adicionar)_ |
-| Matrícula (Aluno)            | _(adicionar)_ |
-| Minhas Cobranças (Aluno)     | _(adicionar)_ |
-| Disciplinas do Professor     | _(adicionar)_ |
+> [!TIP]
+> 💡 Salve os prints em `docs/screenshots/` com os nomes abaixo e eles aparecem automaticamente.
+
+#### 🔐 Login
+
+<div align="center">
+  <img src="docs/screenshots/login.png" alt="Tela de Login" width="720px"/>
+</div>
+
+#### 🧑‍💼 Secretaria
+
+| 📊 Painel de indicadores | 📚 CRUD de disciplinas |
+| :---: | :---: |
+| <img src="docs/screenshots/secretaria_painel.png" alt="Painel da Secretaria" width="420px"/> | <img src="docs/screenshots/secretaria_disciplinas.png" alt="CRUD de Disciplinas" width="420px"/> |
+
+| 🗓️ Períodos de matrícula | 💳 Cobranças |
+| :---: | :---: |
+| <img src="docs/screenshots/secretaria_periodos.png" alt="Períodos de Matrícula" width="420px"/> | <img src="docs/screenshots/secretaria_cobrancas.png" alt="Cobranças geradas" width="420px"/> |
+
+#### 🎓 Aluno
+
+| 📝 Matrícula (cards com vagas) | 💳 Minhas cobranças |
+| :---: | :---: |
+| <img src="docs/screenshots/aluno_matricula.png" alt="Tela de matrícula do aluno" width="420px"/> | <img src="docs/screenshots/aluno_cobrancas.png" alt="Minhas cobranças" width="420px"/> |
+
+#### 👨‍🏫 Professor
+
+| 📚 Minhas disciplinas | 👥 Alunos matriculados |
+| :---: | :---: |
+| <img src="docs/screenshots/professor_disciplinas.png" alt="Disciplinas do professor" width="420px"/> | <img src="docs/screenshots/professor_alunos.png" alt="Alunos matriculados na disciplina" width="420px"/> |
+
+### 💻 Exemplo de Saída no Terminal (API)
+
+#### 1. Login
+
+```bash
+curl -X POST 'http://localhost:8080/api/auth/login' \
+     -H 'Content-Type: application/json' \
+     -d '{"login": "aluno1", "senha": "123456"}'
+```
+
+**Saída esperada:**
+```json
+{
+  "token": "eyJhbGciOiJIUzI1NiJ9...",
+  "nome": "Aluno 1",
+  "perfil": "ALUNO",
+  "usuarioId": "6750f1c2a1b2c3d4e5f60718"
+}
+```
+
+#### 2. Matricular em uma disciplina
+
+```bash
+curl -X POST 'http://localhost:8080/api/aluno/matriculas' \
+     -H 'Authorization: Bearer <token>' \
+     -H 'Content-Type: application/json' \
+     -d '{"disciplinaId": "<id-da-disciplina>"}'
+```
+
+**Saída esperada (resumida):**
+```json
+{
+  "id": "6750f2d9a1b2c3d4e5f60720",
+  "alunoNome": "Aluno 1",
+  "disciplinaCodigo": "ESW001",
+  "disciplinaNome": "Programação Web",
+  "disciplinaValor": 850.0,
+  "semestre": "2026/2",
+  "tipo": "OBRIGATORIA",
+  "status": "ATIVA",
+  "dataMatricula": "2026-12-02T14:30:00"
+}
+```
+
+#### 3. Erro de regra de negócio
+
+```json
+{
+  "mensagem": "Você já está matriculado nesta disciplina neste semestre."
+}
+```
+
+#### 🔌 Endpoints da API
+
+Base: `http://localhost:8080/api`. Todas as rotas, exceto o login, exigem o header `Authorization: Bearer <token>`.
+
+| Método | Rota | Acesso | Descrição |
+| :--- | :--- | :--- | :--- |
+| POST | `/auth/login` | público | Autentica e retorna `{ token, nome, perfil, usuarioId }` |
+| GET | `/aluno/disciplinas?semestre=` | aluno | Disciplinas disponíveis no semestre |
+| GET | `/aluno/matriculas?semestre=` | aluno | Minhas matrículas no semestre |
+| POST | `/aluno/matriculas` | aluno | Matricular em uma disciplina |
+| DELETE | `/aluno/matriculas/{id}` | aluno | Cancelar uma matrícula |
+| POST | `/aluno/matriculas/confirmar?semestre=` | aluno | Confirmar matrícula e gerar cobrança |
+| GET | `/aluno/cobrancas` | aluno | Minhas cobranças |
+| GET | `/professor/disciplinas` | professor | Disciplinas que leciono |
+| GET | `/professor/disciplinas/{id}/alunos` | professor | Alunos matriculados na disciplina |
+| GET | `/secretaria/dashboard` | secretaria | Indicadores do painel |
+| GET/POST/PUT/DELETE | `/secretaria/cursos[/{id}]` | secretaria | CRUD de cursos |
+| GET/POST/PUT/DELETE | `/secretaria/disciplinas[/{id}]` | secretaria | CRUD de disciplinas |
+| GET/POST/PUT/DELETE | `/secretaria/professores[/{id}]` | secretaria | CRUD de professores |
+| GET/POST/PUT/DELETE | `/secretaria/alunos[/{id}]` | secretaria | CRUD de alunos |
+| GET/POST/PUT/DELETE | `/secretaria/periodos[/{id}]` | secretaria | CRUD de períodos de matrícula |
+| POST | `/secretaria/periodos/{id}/encerrar` | secretaria | Encerrar período (ativa/cancela disciplinas) |
+| GET/POST | `/secretaria/curriculos` | secretaria | Listar / gerar currículo |
+| GET | `/secretaria/curriculos/{semestre}/{cursoId}` | secretaria | Consultar currículo |
+| GET | `/secretaria/cobrancas` | secretaria | Listar cobranças geradas |
+
+Erros seguem o formato JSON `{ "mensagem": "..." }`: `400` para regra de negócio ou validação, `401` para login inválido, `403` para perfil sem acesso e `404` para recurso não encontrado.
 
 ---
 
@@ -489,62 +739,82 @@ cd backend
 ./mvnw test          # Windows: mvnw.cmd test
 ```
 
-Para gerar o pacote (compila + testes):
+Para gerar o pacote (compila e roda os testes):
 
 ```bash
 ./mvnw clean package
 ```
 
-**O que os testes cobrem:**
-
-| Teste                            | Regra verificada                                                        |
-| -------------------------------- | ----------------------------------------------------------------------- |
-| `MatriculaServiceTest`           | Matrícula válida; limite de 4 obrigatórias; limite de 2 optativas; disciplina lotada (60); 60ª matrícula deixa LOTADA; bloqueio fora do período; matrícula duplicada; confirmação que notifica a cobrança; confirmar sem matrículas. |
-| `PeriodoMatriculaServiceTest`    | Encerrar período: ≥ 3 alunos → ATIVA, < 3 → CANCELADA; não encerrar período já encerrado. |
-| `SistemaCobrancaImplTest`        | Notificação de cobrança soma os valores e persiste; método de domínio `Aluno.matricular()`. |
+| Teste | Regra verificada |
+| :--- | :--- |
+| `MatriculaServiceTest` | Matrícula válida; limite de 4 obrigatórias; limite de 2 optativas; disciplina lotada (60); a 60ª matrícula deixa a disciplina LOTADA; bloqueio fora do período; matrícula duplicada; confirmação que notifica a cobrança; confirmar sem matrículas. |
+| `PeriodoMatriculaServiceTest` | Encerrar período: ≥ 3 alunos → ATIVA, < 3 → CANCELADA; não encerrar período já encerrado. |
+| `SistemaCobrancaImplTest` | Notificação de cobrança soma os valores e persiste; método de domínio `Aluno.matricular()`. |
 
 ---
 
-## ▪ Documentações Utilizadas
+## 🔗 Documentações utilizadas
 
-- [Spring Boot — Reference Documentation](https://docs.spring.io/spring-boot/index.html)
-- [Spring Data MongoDB — Reference](https://docs.spring.io/spring-data/mongodb/reference/)
-- [MongoDB Atlas — Documentation](https://www.mongodb.com/docs/atlas/)
-- [Spring Security](https://docs.spring.io/spring-security/reference/)
-- [React — Documentação](https://react.dev/learn)
-- [Vite — Guide](https://vite.dev/guide/)
-- [JJWT (Java JWT)](https://github.com/jwtk/jjwt)
+* 📖 **Front-end:** [Documentação oficial do **React**](https://react.dev/learn)
+* 📖 **Build Tool:** [Guia do **Vite**](https://vite.dev/guide/)
+* 📖 **Roteamento:** [Documentação do **React Router**](https://reactrouter.com/)
+* 📖 **Back-end:** [Documentação oficial do **Spring Boot**](https://docs.spring.io/spring-boot/index.html)
+* 📖 **Acesso a dados:** [Referência do **Spring Data MongoDB**](https://docs.spring.io/spring-data/mongodb/reference/)
+* 📖 **Banco de Dados:** [Documentação do **MongoDB Atlas**](https://www.mongodb.com/docs/atlas/)
+* 📖 **Segurança:** [Documentação do **Spring Security**](https://docs.spring.io/spring-security/reference/)
+* 📖 **JWT:** [**JJWT** (Java JWT)](https://github.com/jwtk/jjwt)
+* 📖 **Modelagem:** [Documentação do **PlantUML**](https://plantuml.com/)
+* 📖 **Guia de Estilo:** [**Conventional Commits**](https://www.conventionalcommits.org/en/v1.0.0/)
 
 ---
 
 ## 👥 Autores
 
-| Nome            | Função                | Contato |
-| --------------- | --------------------- | ------- |
-| _(seu nome)_    | Desenvolvimento full stack | _(e-mail / GitHub)_ |
+| 👤 Nome | :octocat: GitHub |
+| :--- | :---: |
+| **Arthur Moraes** | <a href="https://github.com/ArthurMoraesBraga"><img src="https://img.shields.io/badge/GitHub-ArthurMoraesBraga-181717?style=for-the-badge&logo=github" alt="GitHub de Arthur Moraes"/></a> |
 
-> Preencha com os dados dos integrantes do grupo.
+> [!TIP]
+> 💡 Adicione aqui os demais integrantes do grupo, se houver.
 
 ---
 
 ## 🤝 Contribuição
 
-1. Faça um fork do projeto.
-2. Crie uma branch: `git checkout -b minha-feature`.
-3. Commit: `git commit -m "feat: minha feature"`.
-4. Push: `git push origin minha-feature`.
-5. Abra um Pull Request.
+1. Faça um `fork` do projeto.
+2. Crie uma branch para sua feature (`git checkout -b feature/minha-feature`).
+3. Faça commit das mudanças (`git commit -m 'feat: adiciona nova funcionalidade X'`), seguindo [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
+4. Faça o `push` para a branch (`git push origin feature/minha-feature`).
+5. Abra um **Pull Request (PR)**.
 
 ---
 
-## 🙏 Agradecimentos
+## 📄 Licença
 
-- Ao **Prof. João Paulo Carneiro Aramuni**, pela orientação na disciplina DIAW.
-- À **PUC Minas** e aos colegas de curso.
-- Às comunidades de **Spring**, **React** e **MongoDB** pela documentação e exemplos.
+Este projeto é distribuído sob a **[Licença MIT](./LICENSE)**.
 
 ---
 
-## ⚖ Licença
+## Identidade visual (front-end)
 
-Este projeto é distribuído sob a **[Licença MIT](https://opensource.org/licenses/MIT)**.
+O front-end usa um CSS global em `frontend/src/styles/global.css` com variáveis em `:root` para cores (azul `#183b56` como cor primária e verde `#21856b` como destaque), cores de status (sucesso, aviso, erro, info), tipografia, espaçamentos, raios, sombras e transições. As classes seguem nomes em português (`.card`, `.botao-primario`, `.tabela`, `.badge`, `.modal`, `.sidebar`, `.login-card`), e há componentes específicos do domínio, como `.disciplina-card` e a **barra de vagas** (`.vagas-barra`), que muda de cor quando a disciplina está perto de lotar ou lotada.
+
+O layout é responsivo (pontos de quebra em 1100px, 768px e 480px) e respeita `prefers-reduced-motion` para quem prefere menos animações.
+
+---
+
+<div align="center">
+
+<h3>👨‍💻 Desenvolvedor</h3>
+
+<p><strong>Arthur Moraes</strong></p>
+
+<p>Engenharia de Software | PUC Minas</p>
+
+<a href="https://github.com/ArthurMoraesBraga">
+  <img src="https://img.shields.io/badge/GitHub-ArthurMoraesBraga-181717?style=for-the-badge&logo=github" alt="GitHub"/>
+</a>
+
+<p>Desenvolvido com React ⚛️ e Spring Boot 🍃</p>
+
+</div>
