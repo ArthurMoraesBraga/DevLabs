@@ -681,6 +681,12 @@ sistema-de-matriculas/
 | :---: | :---: |
 | <img src="docs/screenshots/secretaria-professores-escuro.png" alt="CRUD de Professores — tema escuro" width="420px"/> | <img src="docs/screenshots/secretaria-professores-claro.png" alt="CRUD de Professores — tema claro" width="420px"/> |
 
+**🎓 CRUD de alunos:**
+
+| 🌙 Tema escuro | ☀️ Tema claro |
+| :---: | :---: |
+| <img src="docs/screenshots/secretaria-alunos-escuro.png" alt="CRUD de Alunos — tema escuro" width="420px"/> | <img src="docs/screenshots/secretaria-alunos-claro.png" alt="CRUD de Alunos — tema claro" width="420px"/> |
+
 **🗓️ Períodos de matrícula** (abrir e encerrar — ao encerrar, ativa/cancela disciplinas):
 
 | 🌙 Tema escuro | ☀️ Tema claro |
