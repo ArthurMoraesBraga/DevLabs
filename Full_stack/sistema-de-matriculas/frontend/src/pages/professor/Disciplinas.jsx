@@ -63,7 +63,7 @@ export default function Disciplinas() {
           {disciplinas.map((d) => (
             <div
               key={d.id}
-              className={`disciplina-card ${selecionada?.id === d.id ? 'matricula-opcao-selecionada' : ''}`}
+              className={`disciplina-card ${selecionada?.id === d.id ? 'card-selecionado' : ''}`}
             >
               <div className="disciplina-card-header">
                 <div className="disciplina-nome">{d.nome}</div>

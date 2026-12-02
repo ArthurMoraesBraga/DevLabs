@@ -147,6 +147,62 @@
 	color: #0f172a;
 }
 
+/* ===== Overrides do tema escuro: nada pode ficar claro/branco ao interagir =====
+   Sobrescreve as cores claras fixas (hover de tabela/cards, bordas, badges,
+   barras) para que no modo escuro TUDO permaneça escuro. */
+:root[data-tema="escuro"] .tabela th {
+	background-color: #172033;
+}
+
+:root[data-tema="escuro"] .tabela tbody tr:hover {
+	background-color: #243247;
+}
+
+:root[data-tema="escuro"] .input,
+:root[data-tema="escuro"] .select,
+:root[data-tema="escuro"] .textarea {
+	border-color: var(--cor-borda);
+}
+
+:root[data-tema="escuro"] .input:hover,
+:root[data-tema="escuro"] .select:hover,
+:root[data-tema="escuro"] .textarea:hover {
+	border-color: var(--cor-primaria);
+}
+
+:root[data-tema="escuro"] .botao-secundario:hover {
+	background-color: #243247;
+	border-color: var(--cor-primaria);
+}
+
+:root[data-tema="escuro"] .disciplina-card:hover {
+	border-color: var(--cor-primaria);
+	box-shadow: 0 4px 14px rgb(0 0 0 / 45%);
+}
+
+:root[data-tema="escuro"] .badge-neutro {
+	background-color: #243247;
+	color: var(--cor-texto-secundario);
+}
+
+:root[data-tema="escuro"] .vagas-barra {
+	background-color: #334155;
+}
+
+/* Selecionados: mantêm o fundo escuro, só destacam a borda. */
+:root[data-tema="escuro"] .matricula-opcao-selecionada {
+	background-color: var(--cor-destaque-clara);
+	border-color: var(--cor-destaque);
+}
+
+:root[data-tema="escuro"] .sidebar-link.ativo {
+	background-color: #243247;
+}
+
+:root[data-tema="escuro"] .usuario-avatar {
+	background-color: #243247;
+}
+
 /* ========================================
    2. RESET E CONFIGURACOES GERAIS
    ======================================== */
@@ -885,6 +941,13 @@ p {
 	display: flex;
 	flex-direction: column;
 	gap: var(--espaco-1);
+}
+
+/* Realce de card selecionado SEM trocar o fundo (mantém o tema escuro/claro).
+   Usa só borda destacada + um anel sutil. */
+.card-selecionado {
+	border-color: var(--cor-destaque);
+	box-shadow: 0 0 0 2px var(--cor-destaque);
 }
 
 /* ========================================

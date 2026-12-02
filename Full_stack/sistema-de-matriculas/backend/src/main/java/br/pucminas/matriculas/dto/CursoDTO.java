@@ -2,6 +2,7 @@ package br.pucminas.matriculas.dto;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 import java.util.List;
 
@@ -9,7 +10,8 @@ import java.util.List;
 public record CursoDTO(
         String id,
         @NotBlank(message = "O nome do curso é obrigatório") String nome,
-        @Min(value = 1, message = "O curso deve ter pelo menos 1 crédito") int creditos,
+        @NotNull(message = "Os créditos são obrigatórios")
+        @Min(value = 1, message = "O curso deve ter pelo menos 1 crédito") Integer creditos,
         List<String> disciplinasIds
 ) {
 }

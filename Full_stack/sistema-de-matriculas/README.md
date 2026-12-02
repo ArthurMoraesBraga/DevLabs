@@ -645,31 +645,81 @@ sistema-de-matriculas/
 
 #### 🔐 Login
 
-<div align="center">
-  <img src="docs/screenshots/login.png" alt="Tela de Login" width="720px"/>
-</div>
+| 🌙 Tema escuro | ☀️ Tema claro |
+| :---: | :---: |
+| <img src="docs/screenshots/login-escuro.png" alt="Tela de login — tema escuro" width="420px"/> | <img src="docs/screenshots/login-claro.png" alt="Tela de login — tema claro" width="420px"/> |
+
+#### 📝 Cadastro
+
+| 🌙 Tema escuro | ☀️ Tema claro |
+| :---: | :---: |
+| <img src="docs/screenshots/cadastro-escuro.png" alt="Tela de cadastro — tema escuro" width="420px"/> | <img src="docs/screenshots/cadastro-claro.png" alt="Tela de cadastro — tema claro" width="420px"/> |
 
 #### 🧑‍💼 Secretaria
 
-| 📊 Painel de indicadores | 📚 CRUD de disciplinas |
-| :---: | :---: |
-| <img src="docs/screenshots/secretaria_painel.png" alt="Painel da Secretaria" width="420px"/> | <img src="docs/screenshots/secretaria_disciplinas.png" alt="CRUD de Disciplinas" width="420px"/> |
+**📊 Painel de indicadores** (total de alunos, disciplinas, matrículas, lotadas, etc.):
 
-| 🗓️ Períodos de matrícula | 💳 Cobranças |
+| 🌙 Tema escuro | ☀️ Tema claro |
 | :---: | :---: |
-| <img src="docs/screenshots/secretaria_periodos.png" alt="Períodos de Matrícula" width="420px"/> | <img src="docs/screenshots/secretaria_cobrancas.png" alt="Cobranças geradas" width="420px"/> |
+| <img src="docs/screenshots/secretaria-painel-escuro.png" alt="Painel da Secretaria — tema escuro" width="420px"/> | <img src="docs/screenshots/secretaria-painel-claro.png" alt="Painel da Secretaria — tema claro" width="420px"/> |
+
+**📘 CRUD de cursos:**
+
+| 🌙 Tema escuro | ☀️ Tema claro |
+| :---: | :---: |
+| <img src="docs/screenshots/secretaria-cursos-escuro.png" alt="CRUD de Cursos — tema escuro" width="420px"/> | <img src="docs/screenshots/secretaria-cursos-claro.png" alt="CRUD de Cursos — tema claro" width="420px"/> |
+
+**📚 CRUD de disciplinas** (com as matérias importadas do Canvas):
+
+| 🌙 Tema escuro | ☀️ Tema claro |
+| :---: | :---: |
+| <img src="docs/screenshots/secretaria-disciplinas-escuro.png" alt="CRUD de Disciplinas — tema escuro" width="420px"/> | <img src="docs/screenshots/secretaria-disciplinas-claro.png" alt="CRUD de Disciplinas — tema claro" width="420px"/> |
+
+**👨‍🏫 CRUD de professores:**
+
+| 🌙 Tema escuro | ☀️ Tema claro |
+| :---: | :---: |
+| <img src="docs/screenshots/secretaria-professores-escuro.png" alt="CRUD de Professores — tema escuro" width="420px"/> | <img src="docs/screenshots/secretaria-professores-claro.png" alt="CRUD de Professores — tema claro" width="420px"/> |
+
+**🗓️ Períodos de matrícula** (abrir e encerrar — ao encerrar, ativa/cancela disciplinas):
+
+| 🌙 Tema escuro | ☀️ Tema claro |
+| :---: | :---: |
+| <img src="docs/screenshots/secretaria-periodos-escuro.png" alt="Períodos de Matrícula — tema escuro" width="420px"/> | <img src="docs/screenshots/secretaria-periodos-claro.png" alt="Períodos de Matrícula — tema claro" width="420px"/> |
+
+**💳 Cobranças geradas:**
+
+| 🌙 Tema escuro | ☀️ Tema claro |
+| :---: | :---: |
+| <img src="docs/screenshots/secretaria-cobrancas-escuro.png" alt="Cobranças geradas — tema escuro" width="420px"/> | <img src="docs/screenshots/secretaria-cobrancas-claro.png" alt="Cobranças geradas — tema claro" width="420px"/> |
 
 #### 🎓 Aluno
 
-| 📝 Matrícula (cards com vagas) | 💳 Minhas cobranças |
+**📝 Matrícula** (seletor de período, busca e cards com barra de vagas):
+
+| 🌙 Tema escuro | ☀️ Tema claro |
 | :---: | :---: |
-| <img src="docs/screenshots/aluno_matricula.png" alt="Tela de matrícula do aluno" width="420px"/> | <img src="docs/screenshots/aluno_cobrancas.png" alt="Minhas cobranças" width="420px"/> |
+| <img src="docs/screenshots/aluno-matricula-escuro.png" alt="Tela de matrícula do aluno — tema escuro" width="420px"/> | <img src="docs/screenshots/aluno-matricula-claro.png" alt="Tela de matrícula do aluno — tema claro" width="420px"/> |
+
+**💳 Minhas cobranças** (geradas ao confirmar a matrícula do semestre):
+
+| 🌙 Tema escuro | ☀️ Tema claro |
+| :---: | :---: |
+| <img src="docs/screenshots/aluno-cobrancas-escuro.png" alt="Minhas cobranças — tema escuro" width="420px"/> | <img src="docs/screenshots/aluno-cobrancas-claro.png" alt="Minhas cobranças — tema claro" width="420px"/> |
 
 #### 👨‍🏫 Professor
 
-| 📚 Minhas disciplinas | 👥 Alunos matriculados |
+**📚 Minhas disciplinas** (as que o professor leciona; clicar mostra os alunos):
+
+| 🌙 Tema escuro | ☀️ Tema claro |
 | :---: | :---: |
-| <img src="docs/screenshots/professor_disciplinas.png" alt="Disciplinas do professor" width="420px"/> | <img src="docs/screenshots/professor_alunos.png" alt="Alunos matriculados na disciplina" width="420px"/> |
+| <img src="docs/screenshots/professor-disciplinas-escuro.png" alt="Disciplinas do professor — tema escuro" width="420px"/> | <img src="docs/screenshots/professor-disciplinas-claro.png" alt="Disciplinas do professor — tema claro" width="420px"/> |
+
+**👥 Alunos matriculados na disciplina:**
+
+| 🌙 Tema escuro | ☀️ Tema claro |
+| :---: | :---: |
+| <img src="docs/screenshots/professor-alunos-escuro.png" alt="Alunos matriculados — tema escuro" width="420px"/> | <img src="docs/screenshots/professor-alunos-claro.png" alt="Alunos matriculados — tema claro" width="420px"/> |
 
 ### 💻 Exemplo de Saída no Terminal (API)
 
