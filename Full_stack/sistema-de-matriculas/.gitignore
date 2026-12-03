@@ -39,6 +39,11 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+# ===== Arquivos temporários de diagnóstico (não versionar) =====
+d.txt
+diag.txt
+*.tmp
+
 # ===== Sistema operacional =====
 .DS_Store
 Thumbs.db
